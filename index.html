@@ -1,0 +1,2772 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>شگفتی‌های آهن‌ربا و بازیافت زباله‌ها</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #ede4f7;
+      --tertiary: #0096cc;
+      --tertiary-container: #dff4fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fee2e2;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Semantic & illustration tokens */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --warning: #9a4a00;
+      --warning-container: #fef3c7;
+      --focus: #c2207f;
+      --magnet-north: #d92662;
+      --magnet-south: #1e6fb8;
+      --metal-iron: #64748b;
+      --metal-iron-light: #cbd5e1;
+      --metal-copper: #c86d3b;
+      --metal-alu: #94a3b8;
+
+      /* Fonts */
+      --font-headline: 'Vazirmatn', 'DM Sans', sans-serif;
+      --font-body: 'Vazirmatn', 'DM Sans', sans-serif;
+      --font-label: 'Vazirmatn', 'DM Sans', sans-serif;
+
+      /* Type scale */
+      --display-size: clamp(2rem, 1.35rem + 2.5vw, 3.1rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.2vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: clamp(0.78rem, 0.75rem + 0.12vw, 0.875rem);
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion & effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --focus-ring-shadow: 0 0 0 3px rgb(194 32 127 / 0.18);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .display em, .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .muted {
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+    .num-tabular {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+    }
+
+    /* Sticker cards & pills */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      background: var(--surface-container-low);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-in-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--primary);
+      border: 2px solid var(--outline-variant);
+    }
+    .btn-soft:hover:not(:disabled) { background: var(--surface-container-high); }
+
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-xs) var(--space-md);
+    }
+    .btn-quiet:hover:not(:disabled) { background: var(--surface-container); }
+
+    /* Form controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .pill-input, .pill-select {
+      width: 100%;
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-input:focus, .pill-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      box-shadow: var(--focus-ring-shadow);
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .chip-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .chip-btn:hover { transform: var(--pop-scale); border-color: var(--primary); color: var(--primary); }
+    .chip-btn.active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* Toolbar & Progress Header */
+    .toolbar-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .toolbar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      box-shadow: var(--shadow-pink);
+      flex-shrink: 0;
+    }
+    .student-pill {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+    .progress-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+    .progress-fill-sky {
+      background: var(--tertiary);
+    }
+    .stepper-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .step-pill:hover {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .step-pill.is-done {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .step-pill.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Section grids */
+    .split-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .split-lab {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+    .callout-warning {
+      background: var(--warning-container);
+      color: var(--on-surface);
+    }
+    .callout-info {
+      background: var(--secondary-container);
+      color: var(--on-surface);
+    }
+    .callout-positive {
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+    .callout-error {
+      background: var(--error-container);
+      color: var(--on-surface);
+    }
+    .callout-icon {
+      flex-shrink: 0;
+      margin-top: var(--space-xs);
+    }
+
+    /* Interactive Lab Surfaces */
+    .lab-stage {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .svg-stage {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      overflow: hidden;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      max-height: 260px;
+      display: block;
+    }
+
+    /* Metal items grid */
+    .metal-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .metal-item-btn {
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .metal-item-btn:hover { transform: var(--lift); border-color: var(--primary); }
+    .metal-item-btn.tested-yes {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .metal-item-btn.tested-no {
+      background: var(--surface-container-high);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    /* Observation Table */
+    .obs-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .obs-table th {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-align: right;
+      padding: var(--space-sm) var(--space-md);
+    }
+    .obs-table td {
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.94rem;
+    }
+    .obs-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+
+    /* Segmented control */
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-container-high);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+      gap: var(--space-xs);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-bounce),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .seg-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Range slider */
+    .pill-range {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Quiz Styling */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .quiz-option-btn {
+      min-height: 58px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 600;
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      transform: var(--lift);
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+    }
+    .quiz-option-btn:disabled { cursor: default; }
+    .quiz-option-btn.opt-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .quiz-option-btn.opt-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .opt-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Report Card */
+    .report-hero {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .score-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-sm) var(--space-xl);
+      border-radius: var(--rounded-full);
+      font-weight: 900;
+      font-size: 2rem;
+    }
+    .topic-bar-row {
+      display: grid;
+      grid-template-columns: minmax(140px, 210px) minmax(0, 1fr) 56px;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Section spacing & utilities */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .section-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+    .is-hidden { display: none !important; }
+    .inline-msg {
+      min-height: 24px;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--error);
+    }
+    .inline-msg.ok { color: var(--positive); }
+
+    /* Animated SVG helpers */
+    .svg-anim {
+      transition: transform var(--dur-long) var(--ease-bounce),
+                  opacity var(--dur-short) var(--ease-out);
+    }
+
+    /* Container query for interactive cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .split-lab-inner { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .split-hero, .split-lab {
+        grid-template-columns: 1fr;
+      }
+      .topic-bar-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-panel, .quiz-card, .report-hero, .toolbar-card {
+        padding: var(--space-md);
+        border-radius: var(--rounded);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- Toolbar & Progress Tracker -->
+    <header class="toolbar-card" aria-label="نوار ابزار و پیشرفت یادگیری">
+      <div class="toolbar-top">
+        <div class="brand-cluster">
+          <div class="brand-icon" aria-hidden="true">
+            <i data-lucide="magnet"></i>
+          </div>
+          <div>
+            <div class="badge">علوم تجربی • درس هفتم</div>
+            <h1 class="subhead" style="margin: var(--space-xs) 0 0 0;">شگفتی‌های آهن‌ربا و بازیافت زباله‌ها</h1>
+          </div>
+        </div>
+
+        <div class="student-pill" id="toolbar-student-pill">
+          <i data-lucide="user-round" aria-hidden="true"></i>
+          <span id="toolbar-student-text">دانش‌آموز مهمان (هنوز ثبت‌نام نشده)</span>
+          <button type="button" class="btn btn-quiet" id="btn-edit-student" onclick="scrollToSection('sec-entry')">
+            ثبت / ویرایش
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="progress-header">
+          <span>پیشرفت شما در ماجراجویی علمی</span>
+          <span class="num-tabular" id="overall-progress-label">۰٪ تکمیل شده</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progress-bar">
+          <div class="progress-fill" id="overall-progress-fill"></div>
+        </div>
+      </div>
+
+      <nav class="stepper-nav" aria-label="مراحل آموزش و آزمون">
+        <button type="button" class="step-pill is-active" id="nav-entry" onclick="scrollToSection('sec-entry')">
+          <i data-lucide="clipboard-edit" aria-hidden="true"></i>
+          <span>۱. ورود دانش‌آموز</span>
+        </button>
+        <button type="button" class="step-pill" id="nav-m1" onclick="scrollToSection('sec-metals')">
+          <i data-lucide="sparkles" aria-hidden="true"></i>
+          <span>۲. جذب فلزات</span>
+        </button>
+        <button type="button" class="step-pill" id="nav-m2" onclick="scrollToSection('sec-poles')">
+          <i data-lucide="compass" aria-hidden="true"></i>
+          <span>۳. قطب‌ها و قدرت</span>
+        </button>
+        <button type="button" class="step-pill" id="nav-m3" onclick="scrollToSection('sec-build')">
+          <i data-lucide="zap" aria-hidden="true"></i>
+          <span>۴. ساخت آهن‌ربا</span>
+        </button>
+        <button type="button" class="step-pill" id="nav-m4" onclick="scrollToSection('sec-recycle')">
+          <i data-lucide="recycle" aria-hidden="true"></i>
+          <span>۵. مرکز بازیافت</span>
+        </button>
+        <button type="button" class="step-pill" id="nav-quiz" onclick="scrollToSection('sec-quiz')">
+          <i data-lucide="award" aria-hidden="true"></i>
+          <span>۶. آزمون و کارنامه</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Section 0: Initial Student Entry & Story Hook -->
+    <section id="sec-entry" class="hero-panel split-hero" aria-labelledby="hero-title">
+      <div>
+        <span class="tag">شروع ماجراجویی علمی</span>
+        <h2 class="display" id="hero-title" style="margin-top: var(--space-sm);">
+          معمای <em>آهن‌ربا</em> در مرکز بازیافت
+        </h2>
+        <p class="prose">
+          گروهی از دانش‌آموزان همراه آموزگار خود از یک مرکز بازیافت زباله بازدید می‌کنند تا از نزدیک جداسازی زباله‌ها را ببینند. در بخشی از مرکز، با یک آهن‌ربای بزرگ زباله‌های فلزی را جدا می‌کنند؛ اما دانش‌آموزان با پرسشی عجیب روبه‌رو می‌شوند:
+          <strong>چرا همه‌ی قوطی‌های فلزی جذب آهن‌ربا نمی‌شوند؟</strong>
+        </p>
+
+        <!-- Hero Illustration SVG -->
+        <div class="svg-stage" style="background: var(--surface-container); min-height: 170px;">
+          <svg viewBox="0 0 420 170" aria-hidden="true">
+            <rect x="10" y="12" width="400" height="146" rx="22" fill="var(--surface-container-low)"/>
+            <!-- Recycling badge circle -->
+            <circle cx="330" cy="85" r="48" fill="var(--tertiary-container)"/>
+            <path d="M330 55 L344 77 L334 77 L334 95 L326 95 L326 77 L316 77 Z" fill="var(--positive)"/>
+            <circle cx="330" cy="108" r="7" fill="var(--primary)"/>
+            <!-- Horseshoe Magnet -->
+            <g transform="translate(55, 28)">
+              <path d="M25 60 V35 A35 35 0 0 1 95 35 V60 H73 V35 A13 13 0 0 0 47 35 V60 Z" fill="var(--primary)"/>
+              <rect x="25" y="58" width="22" height="24" rx="4" fill="var(--magnet-north)"/>
+              <rect x="73" y="58" width="22" height="24" rx="4" fill="var(--magnet-south)"/>
+              <text x="36" y="75" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="800">N</text>
+              <text x="84" y="75" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="800">S</text>
+              <!-- Magnetic attraction arcs -->
+              <path d="M22 94 Q60 112 98 94" fill="none" stroke="var(--primary-container)" stroke-width="3" stroke-dasharray="5 4"/>
+              <!-- Attracted paperclip & nail -->
+              <rect x="30" y="92" width="16" height="6" rx="3" fill="var(--metal-iron)" transform="rotate(-15 38 95)"/>
+              <rect x="74" y="90" width="18" height="6" rx="3" fill="var(--metal-iron)" transform="rotate(18 83 93)"/>
+            </g>
+            <!-- Floating label shapes -->
+            <rect x="180" y="45" width="90" height="24" rx="12" fill="var(--secondary-container)"/>
+            <text x="225" y="61" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="700">جذب فلزات</text>
+            <rect x="180" y="80" width="90" height="24" rx="12" fill="var(--surface-container)"/>
+            <text x="225" y="96" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">قطب N و S</text>
+            <rect x="180" y="115" width="90" height="24" rx="12" fill="var(--positive-container)"/>
+            <text x="225" y="131" text-anchor="middle" fill="var(--positive)" font-size="12" font-weight="700">بازیافت پاک</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Student Registration Card -->
+      <div class="card card-grape" id="student-form-card">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <h3 class="subhead" style="margin: 0;">کارت ورود دانش‌آموز</h3>
+          <span class="badge">مرحله ۱</span>
+        </div>
+        <p class="muted" style="margin-top: 0;">
+          برای ثبت امتیاز در طول آزمایش‌ها و دریافت کارنامه‌ی اختصاصی در پایان آزمون، مشخصات خود را وارد کن:
+        </p>
+
+        <form id="student-entry-form" onsubmit="handleStudentSubmit(event)" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="inp-fname">نام</label>
+            <input type="text" id="inp-fname" class="pill-input" placeholder="مثلاً: سارا" autocomplete="given-name">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="inp-lname">نام خانوادگی</label>
+            <input type="text" id="inp-lname" class="pill-input" placeholder="مثلاً: محمدی" autocomplete="family-name">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="inp-grade">پایه / کلاس</label>
+            <input type="text" id="inp-grade" class="pill-input" placeholder="مثلاً: چهارم - کلاس لاله">
+            <div class="quick-chips" aria-label="انتخاب سریع پایه">
+              <button type="button" class="chip-btn" onclick="pickGradeChip('چهارم دبستان')">چهارم دبستان</button>
+              <button type="button" class="chip-btn" onclick="pickGradeChip('چهارم - کلاس الف')">چهارم - کلاس الف</button>
+              <button type="button" class="chip-btn" onclick="pickGradeChip('چهارم - کلاس ب')">چهارم - کلاس ب</button>
+              <button type="button" class="chip-btn" onclick="pickGradeChip('پنجم دبستان')">پنجم دبستان</button>
+            </div>
+          </div>
+
+          <div class="inline-msg" id="entry-msg" role="status" aria-live="polite"></div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: var(--space-sm);" id="btn-register-submit">
+            <i data-lucide="rocket" aria-hidden="true"></i>
+            <span>ثبت مشخصات و شروع آموزش</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Section 1: Magnetic Attraction & Metal Lab -->
+    <section id="sec-metals" class="card section-block" aria-labelledby="sec1-title">
+      <div class="section-header-row">
+        <div>
+          <span class="tag">بخش آموزشی اول</span>
+          <h2 class="section-title" id="sec1-title" style="margin-top: var(--space-xs);">
+            آهن‌ربا کدام <em>فلزات</em> را جذب می‌کند؟
+          </h2>
+        </div>
+        <span class="badge" id="badge-m1">در حال یادگیری</span>
+      </div>
+
+      <p class="prose">
+        بسیاری از ما فکر می‌کنیم آهن‌ربا هر جسم فلزی را به خود می‌چسباند؛ اما آزمایش‌های علوم نشان می‌دهد
+        <strong>آهن‌ربا همه‌ی جسم‌های فلزی را جذب نمی‌کند!</strong>
+        جسم‌های فلزی که آهنی هستند (مانند میخ آهنی، گیره‌ی کاغذ و پیچ و مهره‌ی آهنی) جذب آهن‌ربا می‌شوند؛ اما ورق آلومینیمی (مثل قوطی نوشابه‌ی آلومینیمی) و سیم مسی جذب آهن‌ربا نمی‌شوند.
+      </p>
+
+      <div class="split-lab">
+        <!-- Interactive Metal Lab -->
+        <div class="lab-stage">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+            <h3 class="subhead" style="margin: 0;">آزمایشگاه جذب فلزات</h3>
+            <span class="muted num-tabular" id="metal-count-label">۰ از ۶ آزمایش شد</span>
+          </div>
+          <p class="muted" style="margin: 0;">روی هر وسیله کلیک کن تا آهن‌ربا به آن نزدیک شود و نتیجه‌اش در جدول ثبت گردد:</p>
+
+          <div class="svg-stage" id="metal-lab-stage">
+            <svg viewBox="0 0 380 200" aria-hidden="true">
+              <rect x="6" y="6" width="368" height="188" rx="18" fill="var(--surface-container-low)"/>
+              <!-- Table surface -->
+              <rect x="20" y="148" width="340" height="14" rx="7" fill="var(--surface-container-high)"/>
+              <!-- Magnet on top/left -->
+              <g id="svg-lab-magnet" class="svg-anim" transform="translate(45, 42)">
+                <rect x="0" y="0" width="90" height="36" rx="10" fill="var(--magnet-north)"/>
+                <rect x="45" y="0" width="45" height="36" rx="10" fill="var(--magnet-south)"/>
+                <rect x="40" y="0" width="10" height="36" fill="var(--magnet-south)"/>
+                <text x="22" y="23" text-anchor="middle" fill="var(--on-primary)" font-size="14" font-weight="800">N</text>
+                <text x="68" y="23" text-anchor="middle" fill="var(--on-primary)" font-size="14" font-weight="800">S</text>
+              </g>
+              <!-- Object being tested -->
+              <g id="svg-lab-object" class="svg-anim" transform="translate(230, 108)">
+                <circle cx="35" cy="18" r="22" fill="var(--surface-container)"/>
+                <text x="35" y="23" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-weight="700">انتخاب کن</text>
+              </g>
+              <text id="svg-lab-caption" x="190" y="182" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">یک وسیله‌ی فلزی را از دکمه‌های زیر انتخاب کنید</text>
+            </svg>
+          </div>
+
+          <div class="metal-btn-grid">
+            <button type="button" class="metal-item-btn" id="mbtn-nail" onclick="testMetalItem('nail')">میخ آهنی</button>
+            <button type="button" class="metal-item-btn" id="mbtn-foil" onclick="testMetalItem('foil')">ورق آلومینیمی</button>
+            <button type="button" class="metal-item-btn" id="mbtn-clip" onclick="testMetalItem('clip')">گیره‌ی کاغذ</button>
+            <button type="button" class="metal-item-btn" id="mbtn-copper" onclick="testMetalItem('copper')">سیم مسی</button>
+            <button type="button" class="metal-item-btn" id="mbtn-bolt" onclick="testMetalItem('bolt')">پیچ و مهره</button>
+            <button type="button" class="metal-item-btn" id="mbtn-can" onclick="testMetalItem('can')">قوطی آلومینیمی</button>
+          </div>
+
+          <div class="callout callout-info" id="metal-feedback-box">
+            <i data-lucide="flask-conical" class="callout-icon" aria-hidden="true"></i>
+            <div id="metal-feedback-text">با کلیک روی وسایل بالا، نتیجه‌ی آزمایش اینجا نمایش داده می‌شود.</div>
+          </div>
+        </div>
+
+        <!-- Observation Table & Safety Notes -->
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="card card-sky" style="padding: var(--space-md);">
+            <h3 class="subhead">جدول مشاهدات آزمایش</h3>
+            <table class="obs-table">
+              <thead>
+                <tr>
+                  <th>نام وسیله‌ی فلزی</th>
+                  <th>جذب می‌شود</th>
+                  <th>جذب نمی‌شود</th>
+                </tr>
+              </thead>
+              <tbody id="metal-obs-tbody">
+                <tr data-metal="nail"><td>میخ آهنی</td><td id="obs-nail-yes">—</td><td id="obs-nail-no">—</td></tr>
+                <tr data-metal="foil"><td>ورق آلومینیمی</td><td id="obs-foil-yes">—</td><td id="obs-foil-no">—</td></tr>
+                <tr data-metal="clip"><td>گیره‌ی کاغذ فلزی</td><td id="obs-clip-yes">—</td><td id="obs-clip-no">—</td></tr>
+                <tr data-metal="copper"><td>سیم مسی</td><td id="obs-copper-yes">—</td><td id="obs-copper-no">—</td></tr>
+                <tr data-metal="bolt"><td>پیچ و مهره‌ی آهنی</td><td id="obs-bolt-yes">—</td><td id="obs-bolt-no">—</td></tr>
+                <tr data-metal="can"><td>قوطی نوشابه‌ی آلومینیمی</td><td id="obs-can-yes">—</td><td id="obs-can-no">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-warning">
+            <i data-lucide="alert-triangle" class="callout-icon" aria-hidden="true"></i>
+            <div>
+              <strong>هشدار ایمنی و علم و زندگی:</strong>
+              آهن‌ربا را به وسایل برقی متصل به برق و گوشی تلفن همراه نزدیک نکنید! همچنین نوار تیره‌رنگ
+              <strong>کارت‌های اعتباری (عابربانک)</strong>
+              خاصیت آهن‌ربایی دارد و اطلاعات کارت در آن ثبت شده است؛ نزدیک کردن کارت به آهن‌ربا یا تلفن همراه ممکن است اطلاعات آن را پاک کند.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <span class="muted">نکته: پس از امتحان کردن وسایل، این بخش را تکمیل کن.</span>
+        <button type="button" class="btn btn-primary" onclick="completeModule('m1', 'sec-poles')">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          <span>تکمیل بخش اول و رفتن به قطب‌ها</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 2: Magnet Poles, Compass & Strength -->
+    <section id="sec-poles" class="card card-sky section-block" aria-labelledby="sec2-title">
+      <div class="section-header-row">
+        <div>
+          <span class="tag">بخش آموزشی دوم</span>
+          <h2 class="section-title" id="sec2-title" style="margin-top: var(--space-xs);">
+            قطب‌های آهن‌ربا، <em>قطب‌نما</em> و قدرت جذب
+          </h2>
+        </div>
+        <span class="badge" id="badge-m2">در حال یادگیری</span>
+      </div>
+
+      <!-- Educational 3-card overview -->
+      <div class="card-grid">
+        <div class="card" style="background: var(--surface-container);">
+          <h3 class="subhead">۱. قطب‌های آهن‌ربا کجاست؟</h3>
+          <p class="muted" style="margin: 0;">
+            خاصیت آهن‌ربایی در همه‌جای آهن‌ربا یکسان نیست و در وسط آن کمتر از دو سرش است. به قسمتی از آهن‌ربا که خاصیت آهن‌ربایی بیشتری دارد،
+            <strong>قطب آهن‌ربا</strong> می‌گویند. هر آهن‌ربا دو قطب دارد: شمال (<bdi dir="ltr">N</bdi>) و جنوب (<bdi dir="ltr">S</bdi>).
+          </p>
+        </div>
+
+        <div class="card" style="background: var(--surface-container);">
+          <h3 class="subhead">۲. اثر دو آهن‌ربا بر هم</h3>
+          <p class="muted" style="margin: 0;">
+            قطب‌های <strong>همنام</strong> (<bdi dir="ltr">N-N</bdi> یا <bdi dir="ltr">S-S</bdi>) یکدیگر را <strong>دفع</strong> می‌کنند و از هم دور می‌شوند؛ اما قطب‌های <strong>ناهمنام</strong> (<bdi dir="ltr">N-S</bdi> یا <bdi dir="ltr">S-N</bdi>) یکدیگر را <strong>جذب</strong> می‌کنند.
+          </p>
+        </div>
+
+        <div class="card" style="background: var(--surface-container);">
+          <h3 class="subhead">۳. آیا همه‌ی آهن‌رباها هم‌قدرت‌اند؟</h3>
+          <p class="muted" style="margin: 0;">
+            خیر! اگر گیره‌ی کاغذ را روی صفر خط‌کش بگذاریم و آهن‌رباهای مختلف را به آن نزدیک کنیم، هر آهن‌ربا از فاصله‌ی متفاوتی گیره را می‌رباید. آهن‌ربای قوی‌تر از فاصله‌ی دورتری جذب می‌کند.
+          </p>
+        </div>
+      </div>
+
+      <div class="split-lab">
+        <!-- Toy Cars Attraction / Repulsion Simulator -->
+        <div class="lab-stage">
+          <h3 class="subhead" style="margin: 0;">آزمایش ماشین‌های اسباب‌بازی (جذب و دفع)</h3>
+          <p class="muted" style="margin: 0;">جهت آهن‌ربای ماشین دوم را تغییر بده و ببین هنگام نزدیک شدن چه اتفاقی می‌افتد:</p>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 380 170" aria-hidden="true">
+              <rect x="6" y="6" width="368" height="158" rx="18" fill="var(--surface-container-low)"/>
+              <!-- Road -->
+              <rect x="20" y="130" width="340" height="10" rx="5" fill="var(--surface-container-high)"/>
+              <!-- Car 1 (Right side in RTL visual) -->
+              <g id="svg-car-1" class="svg-anim" transform="translate(60, 62)">
+                <rect x="0" y="26" width="84" height="32" rx="12" fill="var(--primary-container)"/>
+                <rect x="14" y="14" width="44" height="18" rx="8" fill="var(--primary)"/>
+                <circle cx="20" cy="62" r="10" fill="var(--on-surface)"/>
+                <circle cx="64" cy="62" r="10" fill="var(--on-surface)"/>
+                <!-- Bar Magnet on Car 1: Left=S, Right=N -->
+                <rect x="14" y="0" width="28" height="16" rx="4" fill="var(--magnet-south)"/>
+                <rect x="42" y="0" width="28" height="16" rx="4" fill="var(--magnet-north)"/>
+                <text x="28" y="12" text-anchor="middle" fill="var(--on-primary)" font-size="10" font-weight="800">S</text>
+                <text x="56" y="12" text-anchor="middle" fill="var(--on-primary)" font-size="10" font-weight="800">N</text>
+              </g>
+              <!-- Car 2 -->
+              <g id="svg-car-2" class="svg-anim" transform="translate(230, 62)">
+                <rect x="0" y="26" width="84" height="32" rx="12" fill="var(--tertiary-container)"/>
+                <rect x="26" y="14" width="44" height="18" rx="8" fill="var(--secondary)"/>
+                <circle cx="20" cy="62" r="10" fill="var(--on-surface)"/>
+                <circle cx="64" cy="62" r="10" fill="var(--on-surface)"/>
+                <!-- Bar Magnet on Car 2 -->
+                <rect id="car2-mag-left" x="14" y="0" width="28" height="16" rx="4" fill="var(--magnet-north)"/>
+                <rect id="car2-mag-right" x="42" y="0" width="28" height="16" rx="4" fill="var(--magnet-south)"/>
+                <text id="car2-txt-left" x="28" y="12" text-anchor="middle" fill="var(--on-primary)" font-size="10" font-weight="800">N</text>
+                <text id="car2-txt-right" x="56" y="12" text-anchor="middle" fill="var(--on-primary)" font-size="10" font-weight="800">S</text>
+              </g>
+              <text id="svg-cars-status" x="190" y="34" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="800">قطب‌های روبه‌رو: N در برابر N (همنام)</text>
+            </svg>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary" onclick="flipSecondCar()">
+              <i data-lucide="repeat" aria-hidden="true"></i>
+              <span>برگرداندن ماشین دوم</span>
+            </button>
+            <button type="button" class="btn btn-primary" onclick="testCarsMagnet()">
+              <i data-lucide="play" aria-hidden="true"></i>
+              <span>نزدیک کردن ماشین‌ها</span>
+            </button>
+          </div>
+          <div class="callout callout-info" id="cars-feedback">
+            <i data-lucide="info" class="callout-icon" aria-hidden="true"></i>
+            <span id="cars-feedback-text">دکمه‌ی «نزدیک کردن ماشین‌ها» را بزن تا واکنش قطب‌ها را ببینی!</span>
+          </div>
+        </div>
+
+        <!-- Compass Bowl & Ruler Strength Lab -->
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <!-- Water Bowl Compass -->
+          <div class="lab-stage">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+              <h3 class="subhead" style="margin: 0;">آزمایش قطب‌نمای شناور روی آب</h3>
+              <button type="button" class="btn btn-soft" onclick="spinCompassNeedle()">
+                <i data-lucide="rotate-cw" aria-hidden="true"></i>
+                <span>چرخاندن سوزن</span>
+              </button>
+            </div>
+            <p class="muted" style="margin: 0;">
+              سوزن ته‌گرد آهن‌رباشده با دو دانه‌ی یونولیت روی آب (دور از وسایل آهنی)، پس از توقف همیشه در جهت <strong>شمال (قرمز)</strong> و <strong>جنوب (آبی)</strong> می‌ایستد.
+            </p>
+            <div class="svg-stage" style="min-height: 140px;">
+              <svg viewBox="0 0 320 135" aria-hidden="true">
+                <circle cx="160" cy="68" r="56" fill="var(--tertiary-container)" stroke="var(--outline-variant)" stroke-width="3"/>
+                <text x="160" y="25" text-anchor="middle" fill="var(--magnet-north)" font-size="11" font-weight="800">شمال (N)</text>
+                <text x="160" y="118" text-anchor="middle" fill="var(--magnet-south)" font-size="11" font-weight="800">جنوب (S)</text>
+                <g id="svg-compass-needle" class="svg-anim" style="transform-origin: 160px 68px;">
+                  <!-- Needle -->
+                  <line x1="160" y1="36" x2="160" y2="68" stroke="var(--magnet-north)" stroke-width="5" stroke-linecap="round"/>
+                  <line x1="160" y1="68" x2="160" y2="100" stroke="var(--magnet-south)" stroke-width="5" stroke-linecap="round"/>
+                  <!-- Styrofoam balls -->
+                  <circle cx="160" cy="40" r="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <circle cx="160" cy="96" r="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Ruler Strength Lab -->
+          <div class="lab-stage">
+            <h3 class="subhead" style="margin: 0;">آزمایش خط‌کش: قدرت آهن‌رباها</h3>
+            <div class="segmented" role="group" aria-label="انتخاب قدرت آهن‌ربا">
+              <button type="button" class="seg-btn" id="str-weak" onclick="setRulerStrength('weak')">آهن‌ربای ۱ (ضعیف)</button>
+              <button type="button" class="seg-btn active" id="str-medium" onclick="setRulerStrength('medium')">آهن‌ربای ۲ (متوسط)</button>
+              <button type="button" class="seg-btn" id="str-strong" onclick="setRulerStrength('strong')">آهن‌ربای ۳ (قوی)</button>
+            </div>
+            <div class="svg-stage" style="min-height: 110px;">
+              <svg viewBox="0 0 360 100" aria-hidden="true">
+                <!-- Ruler -->
+                <rect x="20" y="60" width="320" height="26" rx="6" fill="var(--warning-container)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="36" y="78" font-size="11" font-weight="800" fill="var(--on-surface)">۰</text>
+                <text x="96" y="78" font-size="11" font-weight="700" fill="var(--on-surface)">۲</text>
+                <text x="156" y="78" font-size="11" font-weight="700" fill="var(--on-surface)">۴</text>
+                <text x="216" y="78" font-size="11" font-weight="700" fill="var(--on-surface)">۶</text>
+                <text x="276" y="78" font-size="11" font-weight="700" fill="var(--on-surface)">۸</text>
+                <text x="320" y="78" font-size="11" font-weight="700" fill="var(--on-surface)">۱۰ cm</text>
+                <!-- Paperclip at 0 -->
+                <rect id="ruler-clip" class="svg-anim" x="30" y="36" width="22" height="10" rx="5" fill="none" stroke="var(--metal-iron)" stroke-width="3"/>
+                <!-- Moving Magnet -->
+                <g id="ruler-magnet" class="svg-anim" transform="translate(180, 22)">
+                  <rect x="0" y="0" width="54" height="26" rx="7" fill="var(--primary)"/>
+                  <text x="27" y="17" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-weight="800">آهن‌ربا</text>
+                </g>
+              </svg>
+            </div>
+            <div class="muted" id="ruler-caption">آهن‌ربای متوسط گیره را از فاصله‌ی ۵ سانتی‌متری جذب می‌کند.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <span class="muted">نکته: ماشین‌های اسباب‌بازی و خط‌کش را آزمایش کن.</span>
+        <button type="button" class="btn btn-primary" onclick="completeModule('m2', 'sec-build')">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          <span>تکمیل بخش دوم و رفتن به ساخت آهن‌ربا</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 3: How to Make a Magnet (Friction & Electric) -->
+    <section id="sec-build" class="card card-grape section-block" aria-labelledby="sec3-title">
+      <div class="section-header-row">
+        <div>
+          <span class="tag">بخش آموزشی سوم</span>
+          <h2 class="section-title" id="sec3-title" style="margin-top: var(--space-xs);">
+            چگونه یک <em>آهن‌ربا</em> بسازیم؟
+          </h2>
+        </div>
+        <span class="badge" id="badge-m3">در حال یادگیری</span>
+      </div>
+
+      <div class="card-grid">
+        <div class="card" style="background: var(--surface-container);">
+          <h3 class="subhead">روش ۱: ساخت آهن‌ربا به روش مالشی</h3>
+          <p class="muted" style="margin: 0;">
+            اگر یک جسم آهنی مانند <strong>میخ آهنی</strong> یا سوزن ته‌گرد را چندین بار <strong>در یک جهت</strong> با آهن‌ربا مالش دهیم، خاصیت آهن‌ربایی پیدا می‌کند و می‌تواند گیره‌های کاغذ را جذب کند.
+          </p>
+        </div>
+
+        <div class="card" style="background: var(--surface-container);">
+          <h3 class="subhead">روش ۲: ساخت آهن‌ربای الکتریکی</h3>
+          <p class="muted" style="margin: 0;">
+            اگر سیم مسی روکش‌دار را به دور یک میخ آهنی بپیچیم و دو سر سیم را به باتری وصل کنیم، میخ تبدیل به <strong>آهن‌ربای الکتریکی</strong> می‌شود. با قطع کردن برق، خاصیت آهن‌ربایی آن از بین می‌رود!
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Magnet Workshop -->
+      <div class="lab-stage">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);">
+          <h3 class="subhead" style="margin: 0;">کارگاه ساخت آهن‌ربا</h3>
+          <div class="segmented" role="group" aria-label="انتخاب روش ساخت آهن‌ربا">
+            <button type="button" class="seg-btn active" id="mode-friction-btn" onclick="switchWorkshopMode('friction')">روش مالشی</button>
+            <button type="button" class="seg-btn" id="mode-electric-btn" onclick="switchWorkshopMode('electric')">روش الکتریکی</button>
+          </div>
+        </div>
+
+        <!-- Friction Workshop Panel -->
+        <div id="panel-friction" class="split-lab">
+          <div class="svg-stage">
+            <svg viewBox="0 0 360 180" aria-hidden="true">
+              <rect x="6" y="6" width="348" height="168" rx="18" fill="var(--surface-container-low)"/>
+              <!-- Iron Nail -->
+              <g transform="translate(85, 86)">
+                <rect x="0" y="6" width="160" height="14" rx="5" fill="var(--metal-iron)"/>
+                <rect x="-8" y="0" width="12" height="26" rx="4" fill="var(--metal-iron)"/>
+                <polygon points="160,6 182,13 160,20" fill="var(--metal-iron)"/>
+              </g>
+              <!-- Stroking Magnet -->
+              <g id="friction-magnet" class="svg-anim" transform="translate(115, 22)">
+                <rect x="0" y="0" width="84" height="28" rx="8" fill="var(--primary)"/>
+                <text x="42" y="18" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-weight="800">مالش در یک جهت ←</text>
+              </g>
+              <!-- 3 Paperclips -->
+              <g id="friction-clips" class="svg-anim" transform="translate(0, 0)">
+                <rect id="fclip-1" class="svg-anim" x="115" y="142" width="22" height="8" rx="4" fill="var(--secondary)"/>
+                <rect id="fclip-2" class="svg-anim" x="165" y="142" width="22" height="8" rx="4" fill="var(--secondary)"/>
+                <rect id="fclip-3" class="svg-anim" x="215" y="142" width="22" height="8" rx="4" fill="var(--secondary)"/>
+              </g>
+            </svg>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <p class="prose" style="margin: 0;">
+              برای تبدیل کردن میخ آهنی به آهن‌ربا، دکمه‌ی زیر را ۳ بار فشار بده تا آهن‌ربا در یک جهت روی میخ کشیده شود:
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn-primary" id="btn-stroke-nail" onclick="strokeNail()">
+                <i data-lucide="move-left" aria-hidden="true"></i>
+                <span id="stroke-btn-label">مالش دادن میخ (۰ از ۳)</span>
+              </button>
+              <button type="button" class="btn btn-soft" onclick="resetFrictionLab()">بازنشانی</button>
+            </div>
+            <div class="callout callout-info" id="friction-status-box">
+              <i data-lucide="sparkles" class="callout-icon" aria-hidden="true"></i>
+              <span id="friction-status-text">میخ هنوز خاصیت آهن‌ربایی ندارد و گیره‌ها را جذب نمی‌کند.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Electric Workshop Panel -->
+        <div id="panel-electric" class="split-lab is-hidden">
+          <div class="svg-stage">
+            <svg viewBox="0 0 360 185" aria-hidden="true">
+              <rect x="6" y="6" width="348" height="173" rx="18" fill="var(--surface-container-low)"/>
+              <!-- Battery -->
+              <rect x="36" y="55" width="46" height="66" rx="8" fill="var(--secondary)"/>
+              <rect x="50" y="45" width="18" height="10" rx="3" fill="var(--warning)"/>
+              <text x="59" y="92" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-weight="800">باتری</text>
+              <!-- Wires -->
+              <path id="elec-wire-path" d="M59 45 V28 H155 V78 M59 121 V148 H280 V95 H255" fill="none" stroke="var(--metal-copper)" stroke-width="4" stroke-linecap="round"/>
+              <!-- Nail core -->
+              <rect x="140" y="75" width="125" height="18" rx="6" fill="var(--metal-iron)"/>
+              <!-- Copper coil loops -->
+              <g id="svg-coil-loops" stroke="var(--metal-copper)" stroke-width="4" fill="none">
+                <line x1="160" y1="70" x2="160" y2="98"/>
+                <line x1="176" y1="70" x2="176" y2="98"/>
+                <line x1="192" y1="70" x2="192" y2="98"/>
+                <line x1="208" y1="70" x2="208" y2="98"/>
+                <line x1="224" y1="70" x2="224" y2="98"/>
+                <line x1="240" y1="70" x2="240" y2="98"/>
+              </g>
+              <!-- Electric Clips -->
+              <rect id="eclip-1" class="svg-anim" x="155" y="142" width="22" height="8" rx="4" fill="var(--primary)"/>
+              <rect id="eclip-2" class="svg-anim" x="195" y="142" width="22" height="8" rx="4" fill="var(--primary)"/>
+              <rect id="eclip-3" class="svg-anim" x="235" y="142" width="22" height="8" rx="4" fill="var(--primary)"/>
+              <!-- Status indicator pill -->
+              <rect id="elec-badge-bg" x="235" y="20" width="98" height="24" rx="12" fill="var(--surface-container)"/>
+              <text id="elec-badge-txt" x="284" y="36" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-weight="800">جریان قطع است</text>
+            </svg>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="field-group" style="margin: 0;">
+              <label class="field-label" for="slider-coil">تعداد دور سیم‌پیچ مسی: <span class="num-tabular" id="coil-turns-label">۲۰ دور</span></label>
+              <input type="range" id="slider-coil" class="pill-range" min="10" max="30" step="10" value="20" oninput="updateCoilTurns(this.value)">
+            </div>
+            <div>
+              <button type="button" class="btn btn-primary" id="btn-toggle-power" onclick="toggleElectricPower()">
+                <i data-lucide="power" aria-hidden="true"></i>
+                <span id="power-btn-label">روشن کردن کلید برق</span>
+              </button>
+            </div>
+            <div class="callout callout-info" id="electric-status-box">
+              <i data-lucide="zap" class="callout-icon" aria-hidden="true"></i>
+              <span id="electric-status-text">کلید برق خاموش است؛ میخ خاصیت آهن‌ربایی ندارد.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <span class="muted">نکته: هر دو روش مالشی و الکتریکی را امتحان کن.</span>
+        <button type="button" class="btn btn-primary" onclick="completeModule('m3', 'sec-recycle')">
+          <i data-lucide="check-circle-2" aria-hidden="true"></i>
+          <span>تکمیل بخش سوم و رفتن به مرکز بازیافت</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 4: Recycling Center & Importance of Sorting Waste -->
+    <section id="sec-recycle" class="card section-block" aria-labelledby="sec4-title">
+      <div class="section-header-row">
+        <div>
+          <span class="tag">بخش آموزشی چهارم</span>
+          <h2 class="section-title" id="sec4-title" style="margin-top: var(--space-xs);">
+            کاربرد آهن‌ربا در <em>بازیافت</em> و حفظ محیط زیست
+          </h2>
+        </div>
+        <span class="badge" id="badge-m4">در حال یادگیری</span>
+      </div>
+
+      <p class="prose">
+        حالا پاسخ معمای آغاز درس را می‌دانیم! در مراکز بازیافت زباله، از <strong>آهن‌ربای الکتریکی بسیار بزرگ</strong> روی جرثقیل استفاده می‌کنند تا قوطی‌های کنسرو و زباله‌های آهنی را به سرعت جدا کنند. اما قوطی‌های <strong>آلومینیمی</strong> جذب آهن‌ربا نمی‌شوند و باید به صورت جداگانه تفکیک شوند.
+      </p>
+
+      <div class="card-grid">
+        <div class="card card-sky" style="background: var(--surface-container);">
+          <h3 class="subhead">محیط زیست پاکیزه</h3>
+          <p class="muted" style="margin: 0;">
+            اگر زباله‌های فلزی، پلاستیکی و کاغذی را در طبیعت رها کنیم به محیط زیست آسیب می‌رسانند. بازیافت زباله‌های خشک، شهر و طبیعت را پاکیزه نگه می‌دارد.
+          </p>
+        </div>
+        <div class="card card-grape" style="background: var(--surface-container);">
+          <h3 class="subhead">حفظ منابع طبیعی</h3>
+          <p class="muted" style="margin: 0;">
+            با بازیافت قوطی‌های فلزی، ظروف پلاستیکی و کاغذهای دورریز، منابع طبیعی ارزشمند مانند درختان و معادن را برای آینده حفظ می‌کنیم و مانع نابودی محیط زیست می‌شویم.
+          </p>
+        </div>
+        <div class="card" style="background: var(--surface-container);">
+          <h3 class="subhead">سهم ما در خانه</h3>
+          <p class="muted" style="margin: 0;">
+            زباله‌های کاغذی را جداگانه جمع‌آوری کنیم و قوطی‌های فلزی نوشیدنی، آب‌میوه و مواد غذایی را در سطل جداگانه ریخته و تحویل مراکز زباله‌های خشک بدهیم.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Recycling Crane & Sorting Game -->
+      <div class="lab-stage">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);">
+          <div>
+            <h3 class="subhead" style="margin: 0;">شبیه‌ساز مرکز بازیافت و تفکیک زباله</h3>
+            <p class="muted" style="margin: 0;">گام اول: با جرثقیل آهن‌ربایی زباله‌های آهنی را جدا کن. گام دوم: بقیه‌ی زباله‌ها را در سطل درست بینداز!</p>
+          </div>
+          <span class="badge num-tabular" id="recycle-progress-badge">۰ از ۶ تفکیک شد</span>
+        </div>
+
+        <div class="svg-stage">
+          <svg viewBox="0 0 420 190" aria-hidden="true">
+            <rect x="6" y="6" width="408" height="178" rx="18" fill="var(--surface-container-low)"/>
+            <!-- Crane Arm & Electromagnet -->
+            <line x1="210" y1="8" x2="210" y2="38" stroke="var(--on-surface)" stroke-width="5"/>
+            <g id="svg-crane-magnet" class="svg-anim">
+              <rect x="155" y="34" width="110" height="24" rx="10" fill="var(--primary)"/>
+              <text x="210" y="50" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-weight="800" id="crane-svg-label">آهن‌ربای جرثقیل (خاموش)</text>
+            </g>
+            <!-- Conveyor Belt -->
+            <rect x="20" y="138" width="380" height="18" rx="9" fill="var(--surface-container-high)"/>
+            <!-- Waste Items -->
+            <g id="rw-can1" class="svg-anim" transform="translate(42, 102)">
+              <rect x="0" y="0" width="34" height="34" rx="6" fill="var(--metal-iron)"/>
+              <text x="17" y="21" text-anchor="middle" fill="var(--on-primary)" font-size="9" font-weight="700">کنسرو</text>
+            </g>
+            <g id="rw-nail1" class="svg-anim" transform="translate(100, 114)">
+              <rect x="0" y="6" width="36" height="10" rx="4" fill="var(--metal-iron-light)" stroke="var(--metal-iron)" stroke-width="2"/>
+              <text x="18" y="-2" text-anchor="middle" fill="var(--on-surface)" font-size="9" font-weight="700">میخ</text>
+            </g>
+            <g id="rw-can2" class="svg-anim" transform="translate(158, 102)">
+              <rect x="0" y="0" width="34" height="34" rx="6" fill="var(--metal-iron)"/>
+              <text x="17" y="21" text-anchor="middle" fill="var(--on-primary)" font-size="9" font-weight="700">قوطی رب</text>
+            </g>
+            <g id="rw-soda" class="svg-anim" transform="translate(220, 100)">
+              <rect x="0" y="0" width="34" height="36" rx="8" fill="var(--tertiary)"/>
+              <text x="17" y="22" text-anchor="middle" fill="var(--on-primary)" font-size="8.5" font-weight="700">آلومینیم</text>
+            </g>
+            <g id="rw-bottle" class="svg-anim" transform="translate(280, 98)">
+              <rect x="4" y="6" width="26" height="32" rx="8" fill="var(--secondary)"/>
+              <text x="17" y="26" text-anchor="middle" fill="var(--on-primary)" font-size="8.5" font-weight="700">پلاستیک</text>
+            </g>
+            <g id="rw-paper" class="svg-anim" transform="translate(338, 106)">
+              <rect x="0" y="0" width="36" height="28" rx="4" fill="var(--warning-container)" stroke="var(--warning)" stroke-width="2"/>
+              <text x="18" y="18" text-anchor="middle" fill="var(--on-surface)" font-size="9" font-weight="700">کاغذ</text>
+            </g>
+          </svg>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+          <button type="button" class="btn btn-primary" id="btn-crane-activate" onclick="activateRecyclingCrane()">
+            <i data-lucide="magnet" aria-hidden="true"></i>
+            <span>۱. روشن کردن آهن‌ربای جرثقیل (جداسازی آهن‌ها)</span>
+          </button>
+          <button type="button" class="btn btn-soft" onclick="resetRecyclingLab()">شروع دوباره</button>
+        </div>
+
+        <div id="manual-sort-panel" style="display: flex; flex-direction: column; gap: var(--space-sm);">
+          <div class="muted" style="font-weight: 700;">۲. زباله‌های غیرآهنی باقی‌مانده را در سطل مناسب بگذار:</div>
+          <div class="card-grid" style="gap: var(--space-sm);">
+            <button type="button" class="btn btn-soft" id="sort-btn-soda" onclick="sortRemainingItem('soda', 'metal')">
+              قوطی نوشابه‌ی آلومینیمی ← سطل فلزات غیرآهنی
+            </button>
+            <button type="button" class="btn btn-soft" id="sort-btn-bottle" onclick="sortRemainingItem('bottle', 'plastic')">
+              بطری آب ← سطل پلاستیک
+            </button>
+            <button type="button" class="btn btn-soft" id="sort-btn-paper" onclick="sortRemainingItem('paper', 'paper')">
+              روزنامه و مقوا ← سطل کاغذ
+            </button>
+          </div>
+        </div>
+
+        <div class="callout callout-info" id="recycle-feedback-box">
+          <i data-lucide="recycle" class="callout-icon" aria-hidden="true"></i>
+          <span id="recycle-feedback-text">ابتدا آهن‌ربای جرثقیل را روشن کن تا ببینی کدام زباله‌ها را جذب می‌کند!</span>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <span class="muted">آماده‌ای دانش خودت را در آزمون مرحله‌به‌مرحله بسنجی؟</span>
+        <button type="button" class="btn btn-primary" onclick="completeModule('m4', 'sec-quiz')">
+          <i data-lucide="award" aria-hidden="true"></i>
+          <span>تکمیل آموزش و رفتن به آزمون</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 5: Step-by-Step 4-Option Quiz with Hints -->
+    <section id="sec-quiz" class="quiz-card" aria-labelledby="sec5-title">
+      <div class="section-header-row">
+        <div>
+          <span class="tag">آزمون مرحله‌به‌مرحله</span>
+          <h2 class="section-title" id="sec5-title" style="margin-top: var(--space-xs);">
+            آزمون علمی <em>آهن‌ربا</em> و بازیافت
+          </h2>
+        </div>
+        <span class="badge num-tabular" id="quiz-step-badge">سوال ۱ از ۱۰</span>
+      </div>
+
+      <!-- Quiz Gate if not registered -->
+      <div id="quiz-gate-notice" class="callout callout-warning">
+        <i data-lucide="user-check" class="callout-icon" aria-hidden="true"></i>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md); width: 100%;">
+          <span>برای صدور کارنامه‌ی پایانی با نام و کلاس شما، لطفاً ابتدا در بخش «کارت ورود دانش‌آموز» مشخصات خود را ثبت کنید.</span>
+          <button type="button" class="btn btn-primary" onclick="scrollToSection('sec-entry')">ثبت مشخصات دانش‌آموز</button>
+        </div>
+      </div>
+
+      <!-- Quiz Active Container -->
+      <div id="quiz-active-container" class="is-hidden" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+        <div>
+          <div class="progress-header">
+            <span id="quiz-topic-label">موضوع: جذب فلزات</span>
+            <span class="num-tabular" id="quiz-progress-text">سوال ۱ از ۱۰</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill progress-fill-sky" id="quiz-progress-fill" style="width: 10%;"></div>
+          </div>
+        </div>
+
+        <div class="card" style="background: var(--surface-container);">
+          <h3 class="subhead" id="quiz-question-text" style="margin: 0; font-size: 1.25rem;"></h3>
+        </div>
+
+        <!-- 4 Options -->
+        <div class="quiz-options" id="quiz-options-grid"></div>
+
+        <!-- Hint & Action Row -->
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);">
+          <button type="button" class="btn btn-secondary" id="btn-show-hint" onclick="toggleQuestionHint()">
+            <i data-lucide="lightbulb" aria-hidden="true"></i>
+            <span>راهنمایی</span>
+          </button>
+
+          <button type="button" class="btn btn-primary is-hidden" id="btn-next-question" onclick="goToNextQuestion()">
+            <span id="next-q-label">سوال بعدی</span>
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- Hint Box -->
+        <div class="callout callout-warning is-hidden" id="quiz-hint-box">
+          <i data-lucide="lightbulb" class="callout-icon" aria-hidden="true"></i>
+          <div>
+            <strong>راهنمایی علمی:</strong>
+            <span id="quiz-hint-text"></span>
+          </div>
+        </div>
+
+        <!-- Immediate Feedback Box -->
+        <div class="callout is-hidden" id="quiz-feedback-box" role="status" aria-live="polite">
+          <i data-lucide="check-circle" class="callout-icon" id="quiz-feedback-icon" aria-hidden="true"></i>
+          <div>
+            <strong id="quiz-feedback-title"></strong>
+            <div id="quiz-feedback-desc"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Final Comprehensive Report Card -->
+    <section id="sec-report" class="report-hero is-hidden" aria-labelledby="sec6-title">
+      <div class="section-header-row">
+        <div>
+          <span class="badge">کارنامه‌ی پایانی درس علوم</span>
+          <h2 class="section-title" id="sec6-title" style="margin-top: var(--space-sm);">
+            کارنامه‌ی علمی <em id="report-student-name">دانش‌آموز</em>
+          </h2>
+          <p class="muted" style="margin: 0;" id="report-student-meta">پایه / کلاس: —</p>
+        </div>
+        <div class="score-pill num-tabular" id="report-final-score">۲۰ / ۲۰</div>
+      </div>
+
+      <div class="callout" id="report-encouragement-box">
+        <i data-lucide="trophy" class="callout-icon" aria-hidden="true"></i>
+        <div>
+          <strong id="report-grade-title">عالی بود!</strong>
+          <div id="report-grade-message"></div>
+        </div>
+      </div>
+
+      <!-- Summary Stat Cards -->
+      <div class="stats-grid">
+        <div class="card">
+          <div class="muted">نمره‌ی نهایی (از ۲۰)</div>
+          <div class="display num-tabular" style="font-size: 2.1rem; margin: var(--space-xs) 0 0 0; color: var(--primary);" id="stat-score-20">۰</div>
+          <div class="muted num-tabular" id="stat-percent">۰٪ موفقیت</div>
+        </div>
+        <div class="card card-sky">
+          <div class="muted">پاسخ‌های درست</div>
+          <div class="display num-tabular" style="font-size: 2.1rem; margin: var(--space-xs) 0 0 0; color: var(--positive);" id="stat-correct">۰</div>
+          <div class="muted">از ۱۰ پرسش</div>
+        </div>
+        <div class="card card-grape">
+          <div class="muted">پاسخ‌های نادرست</div>
+          <div class="display num-tabular" style="font-size: 2.1rem; margin: var(--space-xs) 0 0 0; color: var(--error);" id="stat-wrong">۰</div>
+          <div class="muted">نیازمند مرور</div>
+        </div>
+        <div class="card">
+          <div class="muted">استفاده از راهنمایی</div>
+          <div class="display num-tabular" style="font-size: 2.1rem; margin: var(--space-xs) 0 0 0; color: var(--secondary);" id="stat-hints">۰</div>
+          <div class="muted">مرتبه</div>
+        </div>
+      </div>
+
+      <!-- Topic Breakdown Lollipop Bars -->
+      <div class="card" style="background: var(--surface-container);">
+        <h3 class="subhead">عملکرد شما در هر موضوع</h3>
+        <div id="report-topic-breakdown" style="display: flex; flex-direction: column; gap: var(--space-md);"></div>
+      </div>
+
+      <!-- Actions -->
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center;">
+        <button type="button" class="btn btn-primary" onclick="restartQuizOnly()">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>آزمون مجدد</span>
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="downloadReportText()">
+          <i data-lucide="download" aria-hidden="true"></i>
+          <span>دانلود کارنامه</span>
+        </button>
+        <button type="button" class="btn btn-soft" onclick="scrollToSection('sec-metals')">
+          <i data-lucide="book-open" aria-hidden="true"></i>
+          <span>مرور بخش‌های آموزشی</span>
+        </button>
+        <button type="button" class="btn btn-quiet" id="btn-reset-all" onclick="resetEverything(this)">
+          شروع با دانش‌آموز جدید
+        </button>
+      </div>
+    </section>
+
+    <footer style="text-align: center; padding: var(--space-md) 0 var(--space-xl) 0;">
+      <p class="muted" style="margin: 0;">
+        منبع محتوای علمی: کتاب علوم تجربی پایه‌ی چهارم دبستان — درس هفتم (آهن‌ربا در زندگی)
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // --- Data Definitions (backtick literals for safety) ---
+    const METAL_DATA = {
+      nail: {
+        name: `میخ آهنی`,
+        attracted: true,
+        caption: `میخ آهنی به سرعت جذب آهن‌ربا شد!`,
+        detail: `میخ از جنس آهن است؛ بنابراین آهن‌ربا آن را با قدرت جذب می‌کند.`
+      },
+      foil: {
+        name: `ورق آلومینیمی`,
+        attracted: false,
+        caption: `ورق آلومینیمی جذب آهن‌ربا نشد.`,
+        detail: `آلومینیم فلز است اما آهن نیست؛ به همین دلیل آهن‌ربا ورق آلومینیمی را جذب نمی‌کند.`
+      },
+      clip: {
+        name: `گیره‌ی کاغذ`,
+        attracted: true,
+        caption: `گیره‌ی کاغذ فلزی جذب آهن‌ربا شد!`,
+        detail: `گیره‌های کاغذ فلزی معمولاً از مفتول آهنی یا فولادی ساخته می‌شوند و به قطب‌های آهن‌ربا می‌چسبند.`
+      },
+      copper: {
+        name: `سیم مسی`,
+        attracted: false,
+        caption: `سیم مسی جذب آهن‌ربا نشد.`,
+        detail: `مس جزو فلزات غیرآهنی است و خاصیت جذب شدن توسط آهن‌ربا را ندارد.`
+      },
+      bolt: {
+        name: `پیچ و مهره`,
+        attracted: true,
+        caption: `پیچ و مهره‌ی آهنی جذب آهن‌ربا شد!`,
+        detail: `پیچ و مهره‌های آهنی و فولادی به راحتی جذب قطب‌های آهن‌ربا می‌شوند.`
+      },
+      can: {
+        name: `قوطی آلومینیمی`,
+        attracted: false,
+        caption: `قوطی نوشابه‌ی آلومینیمی جذب نشد.`,
+        detail: `این همان پاسخ معمای مرکز بازیافت است: قوطی‌های نوشابه‌ی آلومینیمی جذب آهن‌ربای بزرگ نمی‌شوند!`
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: 0,
+        topic: `جذب فلزات`,
+        question: `در بازدید دانش‌آموزان از مرکز بازیافت، چرا همه‌ی قوطی‌های فلزی جذب آهن‌ربای بزرگ نمی‌شوند؟`,
+        options: [
+          `چون آهن‌ربا فقط قوطی‌های آهنی را جذب می‌کند و قوطی‌های آلومینیمی را جذب نمی‌کند.`,
+          `چون آهن‌ربای مرکز بازیافت فقط قوطی‌های رنگی را جذب می‌کند.`,
+          `چون قوطی‌های سبک‌تر وزن کافی برای چسبیدن به آهن‌ربا ندارند.`,
+          `چون در مرکز بازیافت قوطی‌ها را با پلاستیک می‌پوشانند.`
+        ],
+        correct: 0,
+        hint: `به آزمایش ورق آلومینیمی و میخ آهنی فکر کن؛ آیا آهن‌ربا همه‌ی فلزات را جذب می‌کند؟`,
+        explanation: `آهن‌ربا همه‌ی جسم‌های فلزی را جذب نمی‌کند؛ قوطی‌های کنسرو که آهنی هستند جذب می‌شوند، اما قوطی‌های آلومینیمی جذب نمی‌شوند.`
+      },
+      {
+        id: 1,
+        topic: `جذب فلزات`,
+        question: `کدام دسته از وسایل زیر هر دو جذب آهن‌ربا می‌شوند؟`,
+        options: [
+          `ورق آلومینیمی و سیم مسی`,
+          `میخ آهنی و گیره‌ی کاغذ فلزی`,
+          `سیم مسی و پیچ و مهره‌ی آهنی`,
+          `قوطی نوشابه‌ی آلومینیمی و مدادتراش پلاستیکی`
+        ],
+        correct: 1,
+        hint: `به جدول مشاهدات آزمایش نگاه کن؛ کدام دو مورد هر دو از جنس آهن هستند؟`,
+        explanation: `جسم‌های فلزی مانند میخ آهنی و گیره‌ی کاغذ فلزی که آهنی هستند جذب آهن‌ربا می‌شوند؛ اما آلومینیم و مس جذب نمی‌شوند.`
+      },
+      {
+        id: 2,
+        topic: `جذب فلزات`,
+        question: `چرا نباید آهن‌ربا را به کارت‌های اعتباری (عابربانک) و گوشی تلفن همراه نزدیک کرد؟`,
+        options: [
+          `زیرا آهن‌ربا باعث تغییر رنگ پلاستیک کارت می‌شود.`,
+          `زیرا ممکن است اطلاعات ثبت‌شده در نوار مغناطیسی کارت پاک شود و به وسایل الکترونیکی آسیب برسد.`,
+          `زیرا کارت عابربانک از آلومینیم ساخته شده و می‌شکند.`,
+          `زیرا آهن‌ربا خاصیت خود را برای همیشه از دست می‌دهد.`
+        ],
+        correct: 1,
+        hint: `نوار تیره‌رنگ پشت کارت‌های اعتباری چه خاصیتی دارد و چه چیزی در آن ذخیره شده است؟`,
+        explanation: `نوار تیره‌رنگ کارت‌های اعتباری خاصیت آهن‌ربایی دارد و اطلاعات کارت در آن ثبت شده است؛ نزدیک کردن آهن‌ربا یا موبایل می‌تواند این اطلاعات را پاک کند.`
+      },
+      {
+        id: 3,
+        topic: `قطب‌های آهن‌ربا`,
+        question: `در آزمایش چسبیدن گیره‌های کاغذ به یک آهن‌ربای تیغه‌ای، در کدام قسمت خاصیت آهن‌ربایی بیشتر است؟`,
+        options: [
+          `دقیقاً در وسط آهن‌ربا`,
+          `در دو سر آهن‌ربا (قطب‌های آهن‌ربا)`,
+          `در همه‌ی قسمت‌ها کاملاً یکسان است`,
+          `فقط در سمت قطب جنوب بیشتر است`
+        ],
+        correct: 1,
+        hint: `در آزمایش گیره‌ها دیدیم که بچه‌ها گفتند خاصیت در وسط آهن‌ربا کمتر است؛ پس کجا بیشتر است؟`,
+        explanation: `به قسمتی از آهن‌ربا که خاصیت آهن‌ربایی بیشتری دارد، قطب آهن‌ربا می‌گویند که در دو سر آن قرار دارد.`
+      },
+      {
+        id: 4,
+        topic: `قطب‌های آهن‌ربا`,
+        question: `وقتی یک سوزن ته‌گرد آهن‌رباشده را با دو دانه‌ی یونولیت روی آب شناور می‌کنیم، پس از توقف همیشه چه جهتی را نشان می‌دهد؟`,
+        options: [
+          `جهت شرق و غرب`,
+          `هر بار یک جهت تصادفی`,
+          `جهت شمال و جنوب`,
+          `به سمت نزدیک‌ترین دیوار کلاس`
+        ],
+        correct: 2,
+        hint: `این آزمایش شبیه ساخت یک قطب‌نمای ساده است؛ حرف N و S نشان‌دهنده‌ی چه جهت‌هایی هستند؟`,
+        explanation: `آهن‌ربای شناور روی آب (دور از وسایل آهنی) همیشه در راستای شمال (N) و جنوب (S) می‌ایستد.`
+      },
+      {
+        id: 5,
+        topic: `قطب‌ها و قدرت`,
+        question: `در آزمایش دو ماشین اسباب‌بازی که آهن‌ربا روی آن‌ها چسبانده‌ایم، در چه حالتی ماشین‌ها از هم دور می‌شوند (دفع می‌کنند)؟`,
+        options: [
+          `وقتی قطب شمال (N) یک ماشین روبه‌روی قطب جنوب (S) ماشین دیگر باشد.`,
+          `وقتی قطب‌های همنام (مثلاً N روبه‌روی N یا S روبه‌روی S) کنار هم قرار بگیرند.`,
+          `وقتی یکی از ماشین‌ها اصلاً آهن‌ربا نداشته باشد.`,
+          `وقتی سرعت ماشین‌ها خیلی زیاد باشد.`
+        ],
+        correct: 1,
+        hint: `قانون طلایی قطب‌ها را به یاد بیاور: همنام‌ها چه کار می‌کنند و ناهمنام‌ها چه کار می‌کنند؟`,
+        explanation: `دو آهن‌ربا وقتی قطب‌های همنامشان روبه‌روی هم قرار بگیرد یکدیگر را دفع می‌کنند و ماشین‌ها از هم دور می‌شوند.`
+      },
+      {
+        id: 6,
+        topic: `قطب‌ها و قدرت`,
+        question: `در آزمایش قرار دادن گیره‌ی کاغذ روی صفر خط‌کش و نزدیک کردن ۴ آهن‌ربای مختلف، چه نتیجه‌ای می‌گیریم؟`,
+        options: [
+          `همه‌ی آهن‌رباها قدرت جذب یکسانی دارند.`,
+          `آهن‌رباها قدرت جذب یکسانی ندارند و آهن‌ربای قوی‌تر از فاصله‌ی دورتری گیره را جذب می‌کند.`,
+          `فقط آهن‌رباهای بزرگ‌تر قدرت دارند و آهن‌رباهای کوچک جذب نمی‌کنند.`,
+          `خط‌کش باعث از بین رفتن خاصیت آهن‌ربا می‌شود.`
+        ],
+        correct: 1,
+        hint: `فاصله‌ای که هر یک از ۴ آهن‌ربا گیره را می‌رباید آیا برابر است؟`,
+        explanation: `آهن‌رباها قدرت جذب یکسانی ندارند؛ هرچه آهن‌ربا قوی‌تر باشد از فاصله‌ی بیشتری روی خط‌کش گیره را جذب می‌کند.`
+      },
+      {
+        id: 7,
+        topic: `ساخت آهن‌ربا`,
+        question: `برای ساختن آهن‌ربا به روش مالشی با یک میخ آهنی، چه کاری باید انجام دهیم؟`,
+        options: [
+          `میخ را در آب سرد قرار دهیم.`,
+          `میخ را چندین بار در یک جهت با آهن‌ربا مالش دهیم.`,
+          `میخ را با ورق آلومینیمی بپیچیم.`,
+          `میخ را فقط یک ثانیه به وسط آهن‌ربا بچسبانیم.`
+        ],
+        correct: 1,
+        hint: `در کارگاه ساخت آهن‌ربا، جهت حرکت دادن آهن‌ربا روی میخ چگونه بود؟`,
+        explanation: `اگر برخی اجسام آهنی مانند میخ یا سوزن ته‌گرد را در یک جهت با آهن‌ربا مالش دهیم، خاصیت آهن‌ربایی پیدا می‌کنند.`
+      },
+      {
+        id: 8,
+        topic: `ساخت آهن‌ربا`,
+        question: `چرا در جرثقیل‌های مراکز بازیافت به جای آهن‌ربای معمولی، از آهن‌ربای الکتریکی استفاده می‌کنند؟`,
+        options: [
+          `چون می‌توان با وصل و قطع جریان برق، زباله‌های آهنی را بلند کرد و در محل دلخواه رها کرد.`,
+          `چون آهن‌ربای الکتریکی قوطی‌های پلاستیکی را هم جذب می‌کند.`,
+          `چون آهن‌ربای الکتریکی نیازی به سیم و جریان برق ندارد.`,
+          `چون وزن آهن‌ربای الکتریکی از کاغذ کمتر است.`
+        ],
+        correct: 0,
+        hint: `فکر کن اگر آهن‌ربای جرثقیل همیشه روشن می‌ماند، چطور زباله‌های آهنی چسبیده را پایین می‌انداختند؟`,
+        explanation: `در آهن‌ربای الکتریکی با وصل برق خاصیت آهن‌ربایی ایجاد شده و زباله‌ها بلند می‌شوند، و با قطع برق آهن‌ها رها می‌شوند.`
+      },
+      {
+        id: 9,
+        topic: `بازیافت و محیط زیست`,
+        question: `تفکیک و بازیافت زباله‌های خشک (فلز، کاغذ و پلاستیک) چه فایده‌ای دارد؟`,
+        options: [
+          `باعث تولید زباله‌ی بیشتر در طبیعت می‌شود.`,
+          `محیط زیست را پاکیزه نگه می‌دارد و منابع طبیعی را برای آینده حفظ می‌کند.`,
+          `باعث می‌شود قوطی‌های آلومینیمی تبدیل به آهن شوند.`,
+          `فقط برای زیبایی سطل‌های زباله انجام می‌شود.`
+        ],
+        correct: 1,
+        hint: `در بخش «سهم شما در بازیافت زباله چیست» سه فایده‌ی اصلی بازیافت گفته شده بود.`,
+        explanation: `با بازیافت زباله‌های خشک، محیط زیست پاکیزه‌تری داریم، منابع طبیعی را برای آینده حفظ می‌کنیم و مانع نابودی محیط زیست می‌شویم.`
+      }
+    ];
+
+    const PERSIAN_LETTERS = [`الف`, `ب`, `ج`, `د`];
+
+    // --- State ---
+    let appState = {
+      student: { firstName: ``, lastName: ``, grade: ``, registered: false },
+      completedModules: [],
+      testedMetals: [],
+      carSim: { secondFlipped: false, collided: false },
+      rulerStrength: `medium`,
+      workshopMode: `friction`,
+      frictionStrokes: 0,
+      electricPower: false,
+      coilTurns: 20,
+      craneActive: false,
+      recyclingSorted: [],
+      quiz: {
+        currentIndex: 0,
+        answers: {},
+        hintsUsed: {},
+        finished: false
+      }
+    };
+
+    let compassAngle = 0;
+
+    // --- Helper Utilities ---
+    function toPersianDigits(val) {
+      const map = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+      return String(val).replace(/\d/g, function(d) { return map[Number(d)]; });
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Safe fallback if host shim unavailable
+      }
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+      updateActiveNavFromId(id);
+    }
+
+    function updateActiveNavFromId(secId) {
+      const map = {
+        'sec-entry': `nav-entry`,
+        'sec-metals': `nav-m1`,
+        'sec-poles': `nav-m2`,
+        'sec-build': `nav-m3`,
+        'sec-recycle': `nav-m4`,
+        'sec-quiz': `nav-quiz`,
+        'sec-report': `nav-quiz`
+      };
+      const allNavs = document.querySelectorAll(`.step-pill`);
+      allNavs.forEach(function(btn) { btn.classList.remove(`is-active`); });
+      const activeNav = document.getElementById(map[secId] || `nav-entry`);
+      if (activeNav) activeNav.classList.add(`is-active`);
+    }
+
+    function updateProgressUI() {
+      let score = 0;
+      if (appState.student.registered) score += 1;
+      score += appState.completedModules.length;
+      if (appState.quiz.finished) score += 1;
+      const totalMilestones = 6;
+      const pct = Math.round((score / totalMilestones) * 100);
+
+      const fill = document.getElementById(`overall-progress-fill`);
+      const label = document.getElementById(`overall-progress-label`);
+      const bar = document.getElementById(`overall-progress-bar`);
+      if (fill) fill.style.width = pct + `%`;
+      if (label) label.textContent = toPersianDigits(pct) + `٪ تکمیل شده`;
+      if (bar) bar.setAttribute(`aria-valuenow`, String(pct));
+
+      // Step pill completion badges
+      const navEntry = document.getElementById(`nav-entry`);
+      if (navEntry) navEntry.classList.toggle(`is-done`, Boolean(appState.student.registered));
+
+      [`m1`, `m2`, `m3`, `m4`].forEach(function(m) {
+        const navBtn = document.getElementById(`nav-` + m);
+        const modBadge = document.getElementById(`badge-` + m);
+        const isDone = appState.completedModules.indexOf(m) !== -1;
+        if (navBtn) navBtn.classList.toggle(`is-done`, isDone);
+        if (modBadge) {
+          modBadge.textContent = isDone ? `تکمیل شده ✓` : `در حال یادگیری`;
+        }
+      });
+
+      const navQuiz = document.getElementById(`nav-quiz`);
+      if (navQuiz) navQuiz.classList.toggle(`is-done`, Boolean(appState.quiz.finished));
+    }
+
+    // --- Section 0: Student Registration ---
+    function pickGradeChip(gradeText) {
+      const inp = document.getElementById(`inp-grade`);
+      if (inp) inp.value = gradeText;
+      const chips = document.querySelectorAll(`.chip-btn`);
+      chips.forEach(function(c) {
+        c.classList.toggle(`active`, c.textContent.trim() === gradeText);
+      });
+    }
+
+    function handleStudentSubmit(event) {
+      event.preventDefault();
+      const fnameEl = document.getElementById(`inp-fname`);
+      const lnameEl = document.getElementById(`inp-lname`);
+      const gradeEl = document.getElementById(`inp-grade`);
+      const msgEl = document.getElementById(`entry-msg`);
+
+      const fname = fnameEl ? fnameEl.value.trim() : ``;
+      const lname = lnameEl ? lnameEl.value.trim() : ``;
+      const grade = gradeEl ? gradeEl.value.trim() : ``;
+
+      if (!fname || fname.length < 2) {
+        if (msgEl) {
+          msgEl.className = `inline-msg`;
+          msgEl.textContent = `لطفاً نام خود را وارد کنید (حداقل ۲ حرف).`;
+        }
+        if (fnameEl) fnameEl.focus();
+        return;
+      }
+      if (!lname || lname.length < 2) {
+        if (msgEl) {
+          msgEl.className = `inline-msg`;
+          msgEl.textContent = `لطفاً نام خانوادگی خود را وارد کنید.`;
+        }
+        if (lnameEl) lnameEl.focus();
+        return;
+      }
+      if (!grade) {
+        if (msgEl) {
+          msgEl.className = `inline-msg`;
+          msgEl.textContent = `لطفاً پایه یا کلاس خود را بنویسید یا از دکمه‌های آماده انتخاب کنید.`;
+        }
+        if (gradeEl) gradeEl.focus();
+        return;
+      }
+
+      appState.student = {
+        firstName: fname,
+        lastName: lname,
+        grade: grade,
+        registered: true
+      };
+
+      if (msgEl) {
+        msgEl.className = `inline-msg ok`;
+        msgEl.textContent = `خوش آمدی ` + fname + ` عزیز! مشخصات شما ثبت شد.`;
+      }
+
+      syncStudentUI();
+      updateProgressUI();
+      persistState();
+      scrollToSection(`sec-metals`);
+    }
+
+    function syncStudentUI() {
+      const fnameEl = document.getElementById(`inp-fname`);
+      const lnameEl = document.getElementById(`inp-lname`);
+      const gradeEl = document.getElementById(`inp-grade`);
+      const toolbarText = document.getElementById(`toolbar-student-text`);
+      const submitBtn = document.getElementById(`btn-register-submit`);
+      const quizGate = document.getElementById(`quiz-gate-notice`);
+      const quizActive = document.getElementById(`quiz-active-container`);
+
+      if (fnameEl && appState.student.firstName) fnameEl.value = appState.student.firstName;
+      if (lnameEl && appState.student.lastName) lnameEl.value = appState.student.lastName;
+      if (gradeEl && appState.student.grade) gradeEl.value = appState.student.grade;
+
+      if (appState.student.registered) {
+        if (toolbarText) {
+          toolbarText.textContent = appState.student.firstName + ` ` + appState.student.lastName + ` • ` + appState.student.grade;
+        }
+        if (submitBtn) {
+          submitBtn.innerHTML = `<i data-lucide="check" aria-hidden="true"></i><span>به‌روزرسانی مشخصات و ادامه</span>`;
+        }
+        if (quizGate) quizGate.classList.add(`is-hidden`);
+        if (quizActive && !appState.quiz.finished) quizActive.classList.remove(`is-hidden`);
+      } else {
+        if (toolbarText) toolbarText.textContent = `دانش‌آموز مهمان (هنوز ثبت‌نام نشده)`;
+        if (quizGate) quizGate.classList.remove(`is-hidden`);
+        if (quizActive) quizActive.classList.add(`is-hidden`);
+      }
+      refreshIcons();
+    }
+
+    function completeModule(moduleId, nextSectionId) {
+      if (appState.completedModules.indexOf(moduleId) === -1) {
+        appState.completedModules.push(moduleId);
+      }
+      updateProgressUI();
+      persistState();
+      scrollToSection(nextSectionId);
+    }
+
+    // --- Section 1: Metal Lab ---
+    function testMetalItem(itemKey) {
+      const data = METAL_DATA[itemKey];
+      if (!data) return;
+
+      if (appState.testedMetals.indexOf(itemKey) === -1) {
+        appState.testedMetals.push(itemKey);
+      }
+
+      renderMetalStage(itemKey);
+      renderMetalTable();
+      updateProgressUI();
+      persistState();
+    }
+
+    function renderMetalStage(activeKey) {
+      const data = METAL_DATA[activeKey];
+      const mag = document.getElementById(`svg-lab-magnet`);
+      const obj = document.getElementById(`svg-lab-object`);
+      const cap = document.getElementById(`svg-lab-caption`);
+      const fbBox = document.getElementById(`metal-feedback-box`);
+      const fbText = document.getElementById(`metal-feedback-text`);
+
+      if (!data) return;
+
+      if (obj) {
+        let shapeHtml = ``;
+        if (activeKey === `nail`) {
+          shapeHtml = `<rect x="0" y="14" width="66" height="10" rx="4" fill="var(--metal-iron)"/><rect x="64" y="8" width="8" height="22" rx="3" fill="var(--metal-iron)"/>`;
+        } else if (activeKey === `foil`) {
+          shapeHtml = `<rect x="4" y="6" width="60" height="32" rx="4" fill="var(--metal-alu)"/><line x1="12" y1="14" x2="54" y2="24" stroke="var(--surface-container-low)" stroke-width="2"/>`;
+        } else if (activeKey === `clip`) {
+          shapeHtml = `<rect x="10" y="10" width="48" height="18" rx="9" fill="none" stroke="var(--metal-iron)" stroke-width="4"/>`;
+        } else if (activeKey === `copper`) {
+          shapeHtml = `<path d="M5 24 Q20 4 38 22 T68 18" fill="none" stroke="var(--metal-copper)" stroke-width="5" stroke-linecap="round"/>`;
+        } else if (activeKey === `bolt`) {
+          shapeHtml = `<rect x="14" y="12" width="44" height="14" rx="3" fill="var(--metal-iron)"/><rect x="4" y="6" width="14" height="26" rx="4" fill="var(--metal-iron-light)" stroke="var(--metal-iron)" stroke-width="2"/>`;
+        } else {
+          shapeHtml = `<rect x="14" y="2" width="42" height="42" rx="8" fill="var(--tertiary)"/><text x="35" y="27" text-anchor="middle" fill="var(--on-primary)" font-size="10" font-weight="800">نوشابه</text>`;
+        }
+        obj.innerHTML = shapeHtml;
+
+        if (data.attracted) {
+          if (mag) mag.setAttribute(`transform`, `translate(135, 50)`);
+          obj.setAttribute(`transform`, `translate(155, 92)`);
+        } else {
+          if (mag) mag.setAttribute(`transform`, `translate(75, 42)`);
+          obj.setAttribute(`transform`, `translate(245, 112)`);
+        }
+      }
+
+      if (cap) cap.textContent = data.caption;
+
+      if (fbBox && fbText) {
+        fbBox.className = data.attracted ? `callout callout-positive` : `callout callout-info`;
+        fbText.textContent = data.name + `: ` + data.detail;
+      }
+    }
+
+    function renderMetalTable() {
+      const countEl = document.getElementById(`metal-count-label`);
+      if (countEl) {
+        countEl.textContent = toPersianDigits(appState.testedMetals.length) + ` از ۶ آزمایش شد`;
+      }
+
+      Object.keys(METAL_DATA).forEach(function(key) {
+        const tested = appState.testedMetals.indexOf(key) !== -1;
+        const data = METAL_DATA[key];
+        const btn = document.getElementById(`mbtn-` + key);
+        const yesCell = document.getElementById(`obs-` + key + `-yes`);
+        const noCell = document.getElementById(`obs-` + key + `-no`);
+
+        if (btn) {
+          btn.classList.remove(`tested-yes`, `tested-no`);
+          if (tested) btn.classList.add(data.attracted ? `tested-yes` : `tested-no`);
+        }
+        if (yesCell && noCell) {
+          if (!tested) {
+            yesCell.textContent = `—`;
+            noCell.textContent = `—`;
+          } else if (data.attracted) {
+            yesCell.textContent = `✓ بله`;
+            noCell.textContent = `—`;
+          } else {
+            yesCell.textContent = `—`;
+            noCell.textContent = `✕ خیر`;
+          }
+        }
+      });
+    }
+
+    // --- Section 2: Poles, Cars, Compass, Ruler ---
+    function flipSecondCar() {
+      appState.carSim.secondFlipped = !appState.carSim.secondFlipped;
+      appState.carSim.collided = false;
+      renderCarsSim();
+      persistState();
+    }
+
+    function testCarsMagnet() {
+      appState.carSim.collided = true;
+      renderCarsSim();
+      persistState();
+    }
+
+    function renderCarsSim() {
+      const car1 = document.getElementById(`svg-car-1`);
+      const car2 = document.getElementById(`svg-car-2`);
+      const magL = document.getElementById(`car2-mag-left`);
+      const magR = document.getElementById(`car2-mag-right`);
+      const txtL = document.getElementById(`car2-txt-left`);
+      const txtR = document.getElementById(`car2-txt-right`);
+      const statusTxt = document.getElementById(`svg-cars-status`);
+      const fbBox = document.getElementById(`cars-feedback`);
+      const fbText = document.getElementById(`cars-feedback-text`);
+
+      const isOpposite = appState.carSim.secondFlipped; // Car1 has N facing right; if flipped, Car2 has S facing left!
+
+      if (magL && magR && txtL && txtR) {
+        if (isOpposite) {
+          magL.setAttribute(`fill`, `var(--magnet-south)`);
+          magR.setAttribute(`fill`, `var(--magnet-north)`);
+          txtL.textContent = `S`;
+          txtR.textContent = `N`;
+        } else {
+          magL.setAttribute(`fill`, `var(--magnet-north)`);
+          magR.setAttribute(`fill`, `var(--magnet-south)`);
+          txtL.textContent = `N`;
+          txtR.textContent = `S`;
+        }
+      }
+
+      if (statusTxt) {
+        statusTxt.textContent = isOpposite
+          ? `قطب‌های روبه‌رو: N در برابر S (ناهمنام)`
+          : `قطب‌های روبه‌رو: N در برابر N (همنام)`;
+      }
+
+      if (!appState.carSim.collided) {
+        if (car1) car1.setAttribute(`transform`, `translate(60, 62)`);
+        if (car2) car2.setAttribute(`transform`, `translate(230, 62)`);
+        if (fbBox && fbText) {
+          fbBox.className = `callout callout-info`;
+          fbText.textContent = `ماشین دوم آماده است. دکمه‌ی «نزدیک کردن ماشین‌ها» را بزن!`;
+        }
+      } else if (isOpposite) {
+        if (car1) car1.setAttribute(`transform`, `translate(106, 62)`);
+        if (car2) car2.setAttribute(`transform`, `translate(190, 62)`);
+        if (fbBox && fbText) {
+          fbBox.className = `callout callout-positive`;
+          fbText.textContent = `جذب شدند! قطب‌های ناهمنام (N و S) یکدیگر را جذب کردند و ماشین‌ها به هم برخورد کردند.`;
+        }
+      } else {
+        if (car1) car1.setAttribute(`transform`, `translate(22, 62)`);
+        if (car2) car2.setAttribute(`transform`, `translate(274, 62)`);
+        if (fbBox && fbText) {
+          fbBox.className = `callout callout-warning`;
+          fbText.textContent = `دفع شدند! قطب‌های همنام (N و N) یکدیگر را دفع کردند و ماشین‌ها از هم دور شدند.`;
+        }
+      }
+    }
+
+    function spinCompassNeedle() {
+      const needle = document.getElementById(`svg-compass-needle`);
+      if (!needle) return;
+      compassAngle += 360;
+      needle.style.transform = `rotate(` + (compassAngle + 75) + `deg)`;
+      setTimeout(function() {
+        needle.style.transform = `rotate(` + compassAngle + `deg)`;
+      }, 360);
+    }
+
+    function setRulerStrength(level) {
+      appState.rulerStrength = level;
+      renderRulerLab();
+      persistState();
+    }
+
+    function renderRulerLab() {
+      const weakBtn = document.getElementById(`str-weak`);
+      const medBtn = document.getElementById(`str-medium`);
+      const strBtn = document.getElementById(`str-strong`);
+      const mag = document.getElementById(`ruler-magnet`);
+      const clip = document.getElementById(`ruler-clip`);
+      const cap = document.getElementById(`ruler-caption`);
+
+      [weakBtn, medBtn, strBtn].forEach(function(b) { if (b) b.classList.remove(`active`); });
+
+      let magX = 180;
+      let clipX = 30;
+      let msg = ``;
+
+      if (appState.rulerStrength === `weak`) {
+        if (weakBtn) weakBtn.classList.add(`active`);
+        magX = 92;
+        clipX = 68;
+        msg = `آهن‌ربای ضعیف گیره را فقط از فاصله‌ی بسیار نزدیک (۲ سانتی‌متری) جذب می‌کند.`;
+      } else if (appState.rulerStrength === `strong`) {
+        if (strBtn) strBtn.classList.add(`active`);
+        magX = 262;
+        clipX = 238;
+        msg = `آهن‌ربای قوی گیره را از فاصله‌ی دور (۸ سانتی‌متری) به طرف خود می‌کشد!`;
+      } else {
+        if (medBtn) medBtn.classList.add(`active`);
+        magX = 180;
+        clipX = 156;
+        msg = `آهن‌ربای متوسط گیره را از فاصله‌ی ۵ سانتی‌متری جذب می‌کند.`;
+      }
+
+      if (mag) mag.setAttribute(`transform`, `translate(` + magX + `, 22)`);
+      if (clip) clip.setAttribute(`x`, String(clipX));
+      if (cap) cap.textContent = msg;
+    }
+
+    // --- Section 3: Build a Magnet Workshop ---
+    function switchWorkshopMode(mode) {
+      appState.workshopMode = mode;
+      renderWorkshopUI();
+      persistState();
+    }
+
+    function strokeNail() {
+      if (appState.frictionStrokes < 3) {
+        appState.frictionStrokes += 1;
+      }
+      const mag = document.getElementById(`friction-magnet`);
+      if (mag) {
+        mag.setAttribute(`transform`, `translate(190, 56)`);
+        setTimeout(function() {
+          mag.setAttribute(`transform`, `translate(115, 22)`);
+        }, 280);
+      }
+      renderWorkshopUI();
+      persistState();
+    }
+
+    function resetFrictionLab() {
+      appState.frictionStrokes = 0;
+      renderWorkshopUI();
+      persistState();
+    }
+
+    function updateCoilTurns(val) {
+      appState.coilTurns = Number(val);
+      renderWorkshopUI();
+      persistState();
+    }
+
+    function toggleElectricPower() {
+      appState.electricPower = !appState.electricPower;
+      renderWorkshopUI();
+      persistState();
+    }
+
+    function renderWorkshopUI() {
+      const fBtn = document.getElementById(`mode-friction-btn`);
+      const eBtn = document.getElementById(`mode-electric-btn`);
+      const pFric = document.getElementById(`panel-friction`);
+      const pElec = document.getElementById(`panel-electric`);
+
+      if (appState.workshopMode === `friction`) {
+        if (fBtn) fBtn.classList.add(`active`);
+        if (eBtn) eBtn.classList.remove(`active`);
+        if (pFric) pFric.classList.remove(`is-hidden`);
+        if (pElec) pElec.classList.add(`is-hidden`);
+      } else {
+        if (eBtn) eBtn.classList.add(`active`);
+        if (fBtn) fBtn.classList.remove(`active`);
+        if (pElec) pElec.classList.remove(`is-hidden`);
+        if (pFric) pFric.classList.add(`is-hidden`);
+      }
+
+      // Friction state
+      const strokeLabel = document.getElementById(`stroke-btn-label`);
+      const strokeBtn = document.getElementById(`btn-stroke-nail`);
+      const fStatusBox = document.getElementById(`friction-status-box`);
+      const fStatusTxt = document.getElementById(`friction-status-text`);
+      if (strokeLabel) strokeLabel.textContent = `مالش دادن میخ (` + toPersianDigits(appState.frictionStrokes) + ` از ۳)`;
+      if (strokeBtn) strokeBtn.disabled = appState.frictionStrokes >= 3;
+
+      for (let i = 1; i <= 3; i++) {
+        const clip = document.getElementById(`fclip-` + i);
+        if (clip) {
+          clip.setAttribute(`y`, i <= appState.frictionStrokes ? `108` : `142`);
+        }
+      }
+      if (fStatusBox && fStatusTxt) {
+        if (appState.frictionStrokes === 0) {
+          fStatusBox.className = `callout callout-info`;
+          fStatusTxt.textContent = `میخ هنوز خاصیت آهن‌ربایی ندارد و گیره‌ها را جذب نمی‌کند.`;
+        } else if (appState.frictionStrokes < 3) {
+          fStatusBox.className = `callout callout-info`;
+          fStatusTxt.textContent = `آفرین! میخ کمی خاصیت آهن‌ربایی پیدا کرد و ` + toPersianDigits(appState.frictionStrokes) + ` گیره را جذب کرد. ادامه بده!`;
+        } else {
+          fStatusBox.className = `callout callout-positive`;
+          fStatusTxt.textContent = `عالی! میخ آهنی با مالش در یک جهت کاملاً به آهن‌ربا تبدیل شد و هر ۳ گیره را جذب کرد.`;
+        }
+      }
+
+      // Electric state
+      const turnsLabel = document.getElementById(`coil-turns-label`);
+      const sliderCoil = document.getElementById(`slider-coil`);
+      const pwrBtn = document.getElementById(`power-btn-label`);
+      const eStatusBox = document.getElementById(`electric-status-box`);
+      const eStatusTxt = document.getElementById(`electric-status-text`);
+      const eBadgeBg = document.getElementById(`elec-badge-bg`);
+      const eBadgeTxt = document.getElementById(`elec-badge-txt`);
+      const coilLoops = document.getElementById(`svg-coil-loops`);
+
+      if (turnsLabel) turnsLabel.textContent = toPersianDigits(appState.coilTurns) + ` دور`;
+      if (sliderCoil) sliderCoil.value = String(appState.coilTurns);
+      if (pwrBtn) pwrBtn.textContent = appState.electricPower ? `خاموش کردن کلید برق` : `روشن کردن کلید برق`;
+
+      if (coilLoops) {
+        let lines = ``;
+        const count = appState.coilTurns === 10 ? 4 : (appState.coilTurns === 20 ? 7 : 10);
+        const step = 90 / count;
+        for (let k = 0; k < count; k++) {
+          const lx = Math.round(156 + k * step);
+          lines += `<line x1="` + lx + `" y1="70" x2="` + lx + `" y2="98"/>`;
+        }
+        coilLoops.innerHTML = lines;
+      }
+
+      const maxClips = appState.electricPower ? (appState.coilTurns / 10) : 0;
+      for (let j = 1; j <= 3; j++) {
+        const eclip = document.getElementById(`eclip-` + j);
+        if (eclip) {
+          eclip.setAttribute(`y`, j <= maxClips ? `96` : `142`);
+        }
+      }
+
+      if (eBadgeBg && eBadgeTxt) {
+        eBadgeBg.setAttribute(`fill`, appState.electricPower ? `var(--positive-container)` : `var(--surface-container)`);
+        eBadgeTxt.setAttribute(`fill`, appState.electricPower ? `var(--positive)` : `var(--on-surface-variant)`);
+        eBadgeTxt.textContent = appState.electricPower ? `جریان وصل است` : `جریان قطع است`;
+      }
+
+      if (eStatusBox && eStatusTxt) {
+        if (!appState.electricPower) {
+          eStatusBox.className = `callout callout-info`;
+          eStatusTxt.textContent = `کلید برق خاموش است؛ جریان برقرار نیست و گیره‌ها رها شده‌اند.`;
+        } else {
+          eStatusBox.className = `callout callout-positive`;
+          eStatusTxt.textContent = `آهن‌ربای الکتریکی روشن شد! با ` + toPersianDigits(appState.coilTurns) + ` دور سیم، ` + toPersianDigits(maxClips) + ` گیره‌ی کاغذ جذب شدند.`;
+        }
+      }
+    }
+
+    // --- Section 4: Recycling Simulator ---
+    function activateRecyclingCrane() {
+      appState.craneActive = true;
+      [`can1`, `nail1`, `can2`].forEach(function(id) {
+        if (appState.recyclingSorted.indexOf(id) === -1) {
+          appState.recyclingSorted.push(id);
+        }
+      });
+      renderRecyclingLab();
+      persistState();
+    }
+
+    function sortRemainingItem(itemId, binType) {
+      if (!appState.craneActive) {
+        const fbBox = document.getElementById(`recycle-feedback-box`);
+        const fbText = document.getElementById(`recycle-feedback-text`);
+        if (fbBox && fbText) {
+          fbBox.className = `callout callout-warning`;
+          fbText.textContent = `اول دکمه‌ی «روشن کردن آهن‌ربای جرثقیل» را بزن تا زباله‌های آهنی جدا شوند!`;
+        }
+        return;
+      }
+      if (appState.recyclingSorted.indexOf(itemId) === -1) {
+        appState.recyclingSorted.push(itemId);
+      }
+      renderRecyclingLab();
+      persistState();
+    }
+
+    function resetRecyclingLab() {
+      appState.craneActive = false;
+      appState.recyclingSorted = [];
+      renderRecyclingLab();
+      persistState();
+    }
+
+    function renderRecyclingLab() {
+      const craneLabel = document.getElementById(`crane-svg-label`);
+      const badge = document.getElementById(`recycle-progress-badge`);
+      const fbBox = document.getElementById(`recycle-feedback-box`);
+      const fbText = document.getElementById(`recycle-feedback-text`);
+      const craneBtn = document.getElementById(`btn-crane-activate`);
+
+      if (craneLabel) {
+        craneLabel.textContent = appState.craneActive ? `آهن‌ربای جرثقیل (روشن ✓)` : `آهن‌ربای جرثقیل (خاموش)`;
+      }
+      if (craneBtn) craneBtn.disabled = appState.craneActive;
+
+      // Iron items move up to crane when active
+      const ironPos = {
+        can1: appState.craneActive ? `translate(152, 58)` : `translate(42, 102)`,
+        nail1: appState.craneActive ? `translate(192, 62)` : `translate(100, 114)`,
+        can2: appState.craneActive ? `translate(232, 58)` : `translate(158, 102)`
+      };
+      Object.keys(ironPos).forEach(function(k) {
+        const el = document.getElementById(`rw-` + k);
+        if (el) el.setAttribute(`transform`, ironPos[k]);
+      });
+
+      // Non-iron items hide smoothly once sorted into bins
+      [`soda`, `bottle`, `paper`].forEach(function(item) {
+        const el = document.getElementById(`rw-` + item);
+        const btn = document.getElementById(`sort-btn-` + item);
+        const sorted = appState.recyclingSorted.indexOf(item) !== -1;
+        if (el) el.style.opacity = sorted ? `0.2` : `1`;
+        if (btn) {
+          btn.disabled = sorted;
+          btn.classList.toggle(`btn-primary`, sorted);
+          btn.classList.toggle(`btn-soft`, !sorted);
+        }
+      });
+
+      const count = appState.recyclingSorted.length;
+      if (badge) badge.textContent = toPersianDigits(count) + ` از ۶ تفکیک شد`;
+
+      if (fbBox && fbText) {
+        if (!appState.craneActive) {
+          fbBox.className = `callout callout-info`;
+          fbText.textContent = `ابتدا آهن‌ربای جرثقیل را روشن کن تا ببینی کدام زباله‌ها را جذب می‌کند!`;
+        } else if (count < 6) {
+          fbBox.className = `callout callout-info`;
+          fbText.textContent = `آهن‌ربا فقط قوطی کنسرو، قوطی رب و میخ آهنی را بلند کرد! قوطی آلومینیمی سر جایش ماند. حالا بقیه را در سطل‌ها قرار بده.`;
+        } else {
+          fbBox.className = `callout callout-positive`;
+          fbText.textContent = `آفرین! همه‌ی زباله‌های آهنی و غیرآهنی با موفقیت تفکیک شدند و آماده بازیافت هستند.`;
+        }
+      }
+    }
+
+    // --- Section 5: Step-by-Step Quiz ---
+    function renderQuizStep() {
+      if (!appState.student.registered) return;
+
+      const idx = appState.quiz.currentIndex;
+      const q = QUIZ_QUESTIONS[idx];
+      if (!q) return;
+
+      const stepBadge = document.getElementById(`quiz-step-badge`);
+      const topicLabel = document.getElementById(`quiz-topic-label`);
+      const progText = document.getElementById(`quiz-progress-text`);
+      const progFill = document.getElementById(`quiz-progress-fill`);
+      const qText = document.getElementById(`quiz-question-text`);
+      const optGrid = document.getElementById(`quiz-options-grid`);
+      const hintBox = document.getElementById(`quiz-hint-box`);
+      const hintTxt = document.getElementById(`quiz-hint-text`);
+      const fbBox = document.getElementById(`quiz-feedback-box`);
+      const fbTitle = document.getElementById(`quiz-feedback-title`);
+      const fbDesc = document.getElementById(`quiz-feedback-desc`);
+      const nextBtn = document.getElementById(`btn-next-question`);
+      const nextLabel = document.getElementById(`next-q-label`);
+
+      const qNum = toPersianDigits(idx + 1);
+      const totalNum = toPersianDigits(QUIZ_QUESTIONS.length);
+
+      if (stepBadge) stepBadge.textContent = `سوال ` + qNum + ` از ` + totalNum;
+      if (topicLabel) topicLabel.textContent = `موضوع: ` + q.topic;
+      if (progText) progText.textContent = `سوال ` + qNum + ` از ` + totalNum;
+      if (progFill) progFill.style.width = Math.round(((idx + 1) / QUIZ_QUESTIONS.length) * 100) + `%`;
+      if (qText) qText.textContent = qNum + `. ` + q.question;
+
+      // Hint visibility
+      const hintShown = Boolean(appState.quiz.hintsUsed[idx]);
+      if (hintBox && hintTxt) {
+        hintTxt.textContent = q.hint;
+        hintBox.classList.toggle(`is-hidden`, !hintShown);
+      }
+
+      const chosen = appState.quiz.answers[idx];
+      const hasAnswered = chosen !== undefined && chosen !== null;
+
+      if (optGrid) {
+        let html = ``;
+        q.options.forEach(function(optText, oIdx) {
+          let cls = `quiz-option-btn`;
+          if (hasAnswered) {
+            if (oIdx === q.correct) cls += ` opt-correct`;
+            else if (oIdx === chosen) cls += ` opt-wrong`;
+          }
+          html += `<button type="button" class="` + cls + `" ` + (hasAnswered ? `disabled` : ``) + ` onclick="selectQuizOption(` + oIdx + `)">` +
+            `<span class="opt-letter">` + PERSIAN_LETTERS[oIdx] + `</span>` +
+            `<span>` + optText + `</span>` +
+            `</button>`;
+        });
+        optGrid.innerHTML = html;
+      }
+
+      if (fbBox && fbTitle && fbDesc) {
+        if (!hasAnswered) {
+          fbBox.classList.add(`is-hidden`);
+        } else {
+          const isCorrect = chosen === q.correct;
+          fbBox.className = isCorrect ? `callout callout-positive` : `callout callout-error`;
+          fbTitle.textContent = isCorrect ? `آفرین! پاسخ درست است.` : `پاسخ نادرست بود.`;
+          fbDesc.textContent = q.explanation;
+        }
+      }
+
+      if (nextBtn && nextLabel) {
+        nextBtn.classList.toggle(`is-hidden`, !hasAnswered);
+        nextLabel.textContent = idx === QUIZ_QUESTIONS.length - 1 ? `مشاهده کارنامه پایانی` : `سوال بعدی`;
+      }
+
+      refreshIcons();
+    }
+
+    function toggleQuestionHint() {
+      const idx = appState.quiz.currentIndex;
+      appState.quiz.hintsUsed[idx] = true;
+      const hintBox = document.getElementById(`quiz-hint-box`);
+      const hintTxt = document.getElementById(`quiz-hint-text`);
+      const q = QUIZ_QUESTIONS[idx];
+      if (hintBox && hintTxt && q) {
+        hintTxt.textContent = q.hint;
+        hintBox.classList.remove(`is-hidden`);
+      }
+      persistState();
+    }
+
+    function selectQuizOption(optIndex) {
+      const idx = appState.quiz.currentIndex;
+      if (appState.quiz.answers[idx] !== undefined) return;
+      appState.quiz.answers[idx] = optIndex;
+      renderQuizStep();
+      persistState();
+    }
+
+    function goToNextQuestion() {
+      if (appState.quiz.currentIndex < QUIZ_QUESTIONS.length - 1) {
+        appState.quiz.currentIndex += 1;
+        renderQuizStep();
+        persistState();
+      } else {
+        appState.quiz.finished = true;
+        renderReportCard();
+        updateProgressUI();
+        persistState();
+        scrollToSection(`sec-report`);
+      }
+    }
+
+    // --- Section 6: Final Report Card ---
+    function renderReportCard() {
+      const reportSec = document.getElementById(`sec-report`);
+      const quizActive = document.getElementById(`quiz-active-container`);
+      if (!reportSec) return;
+
+      if (!appState.quiz.finished) {
+        reportSec.classList.add(`is-hidden`);
+        if (quizActive && appState.student.registered) quizActive.classList.remove(`is-hidden`);
+        return;
+      }
+
+      reportSec.classList.remove(`is-hidden`);
+      if (quizActive) quizActive.classList.add(`is-hidden`);
+
+      let correctCount = 0;
+      const topicStats = {};
+
+      QUIZ_QUESTIONS.forEach(function(q, i) {
+        if (!topicStats[q.topic]) topicStats[q.topic] = { total: 0, right: 0 };
+        topicStats[q.topic].total += 1;
+        if (appState.quiz.answers[i] === q.correct) {
+          correctCount += 1;
+          topicStats[q.topic].right += 1;
+        }
+      });
+
+      const wrongCount = QUIZ_QUESTIONS.length - correctCount;
+      const score20 = correctCount * 2;
+      const percent = Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
+      const hintCount = Object.keys(appState.quiz.hintsUsed).length;
+
+      const nameEl = document.getElementById(`report-student-name`);
+      const metaEl = document.getElementById(`report-student-meta`);
+      const finalPill = document.getElementById(`report-final-score`);
+      const stat20 = document.getElementById(`stat-score-20`);
+      const statPct = document.getElementById(`stat-percent`);
+      const statCor = document.getElementById(`stat-correct`);
+      const statWrg = document.getElementById(`stat-wrong`);
+      const statHnt = document.getElementById(`stat-hints`);
+      const encBox = document.getElementById(`report-encouragement-box`);
+      const encTitle = document.getElementById(`report-grade-title`);
+      const encMsg = document.getElementById(`report-grade-message`);
+      const breakdown = document.getElementById(`report-topic-breakdown`);
+
+      const fullName = (appState.student.firstName + ` ` + appState.student.lastName).trim() || `دانش‌آموز عزیز`;
+      if (nameEl) nameEl.textContent = fullName;
+      if (metaEl) metaEl.textContent = `پایه / کلاس: ` + (appState.student.grade || `ثبت‌نشده`);
+      if (finalPill) finalPill.textContent = toPersianDigits(score20) + ` / ۲۰`;
+      if (stat20) stat20.textContent = toPersianDigits(score20);
+      if (statPct) statPct.textContent = toPersianDigits(percent) + `٪ موفقیت`;
+      if (statCor) statCor.textContent = toPersianDigits(correctCount);
+      if (statWrg) statWrg.textContent = toPersianDigits(wrongCount);
+      if (statHnt) statHnt.textContent = toPersianDigits(hintCount);
+
+      if (encBox && encTitle && encMsg) {
+        if (score20 >= 18) {
+          encBox.className = `callout callout-positive`;
+          encTitle.textContent = `فوق‌العاده بود، ` + appState.student.firstName + ` عزیز!`;
+          encMsg.textContent = `تو مفاهیم آهن‌ربا، قطب‌ها، ساخت آهن‌ربا و بازیافت زباله‌ها را با تسلط کامل یاد گرفتی و یک دانشمند و نگهبان واقعی محیط زیست هستی!`;
+        } else if (score20 >= 14) {
+          encBox.className = `callout callout-info`;
+          encTitle.textContent = `آفرین، نتیجه‌ی بسیار خوبی گرفتی!`;
+          encMsg.textContent = `تلاش و دقت تو ستودنی است. با مرور کوتاه بخش‌هایی که اشتباه داشتی، به راحتی به نمره‌ی کامل ۲۰ می‌رسی.`;
+        } else {
+          encBox.className = `callout callout-warning`;
+          encTitle.textContent = `تلاش خوبی بود! ادامه بده`;
+          encMsg.textContent = `برای تسلط بیشتر، پیشنهاد می‌کنیم به آزمایشگاه‌های تعاملی جذب فلزات، ماشین‌ها و مرکز بازیافت برگردی و دوباره آزمون را امتحان کنی.`;
+        }
+      }
+
+      if (breakdown) {
+        let rowsHtml = ``;
+        Object.keys(topicStats).forEach(function(topic) {
+          const st = topicStats[topic];
+          const tPct = Math.round((st.right / st.total) * 100);
+          rowsHtml += `<div class="topic-bar-row">` +
+            `<span>` + topic + `</span>` +
+            `<div class="progress-track"><div class="progress-fill" style="width: ` + tPct + `%; background: var(--secondary);"></div></div>` +
+            `<span class="num-tabular">` + toPersianDigits(st.right) + ` از ` + toPersianDigits(st.total) + `</span>` +
+            `</div>`;
+        });
+        breakdown.innerHTML = rowsHtml;
+      }
+      refreshIcons();
+    }
+
+    function restartQuizOnly() {
+      appState.quiz = {
+        currentIndex: 0,
+        answers: {},
+        hintsUsed: {},
+        finished: false
+      };
+      renderReportCard();
+      renderQuizStep();
+      updateProgressUI();
+      persistState();
+      scrollToSection(`sec-quiz`);
+    }
+
+    function downloadReportText() {
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach(function(q, i) {
+        if (appState.quiz.answers[i] === q.correct) correctCount += 1;
+      });
+      const score20 = correctCount * 2;
+      const lines = [
+        `کارنامه‌ی علمی درس هفتم: شگفتی‌های آهن‌ربا و بازیافت زباله‌ها`,
+        `====================================================`,
+        `نام و نام خانوادگی: ` + appState.student.firstName + ` ` + appState.student.lastName,
+        `پایه / کلاس: ` + appState.student.grade,
+        `نمره‌ی نهایی: ` + score20 + ` از 20`,
+        `تعداد پاسخ‌های درست: ` + correctCount + ` از ` + QUIZ_QUESTIONS.length,
+        `تعداد راهنمایی‌های استفاده‌شده: ` + Object.keys(appState.quiz.hintsUsed).length
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `magnet-report-card.txt`
+        });
+      } else {
+        const blob = new Blob([lines], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = `magnet-report-card.txt`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function resetEverything(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `برای شروع دوباره کلیک کنید`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `شروع با دانش‌آموز جدید`;
+      }
+      appState = {
+        student: { firstName: ``, lastName: ``, grade: ``, registered: false },
+        completedModules: [],
+        testedMetals: [],
+        carSim: { secondFlipped: false, collided: false },
+        rulerStrength: `medium`,
+        workshopMode: `friction`,
+        frictionStrokes: 0,
+        electricPower: false,
+        coilTurns: 20,
+        craneActive: false,
+        recyclingSorted: [],
+        quiz: { currentIndex: 0, answers: {}, hintsUsed: {}, finished: false }
+      };
+
+      const fnameEl = document.getElementById(`inp-fname`);
+      const lnameEl = document.getElementById(`inp-lname`);
+      const gradeEl = document.getElementById(`inp-grade`);
+      const msgEl = document.getElementById(`entry-msg`);
+      if (fnameEl) fnameEl.value = ``;
+      if (lnameEl) lnameEl.value = ``;
+      if (gradeEl) gradeEl.value = ``;
+      if (msgEl) msgEl.textContent = ``;
+
+      syncStudentUI();
+      renderMetalTable();
+      renderCarsSim();
+      renderRulerLab();
+      renderWorkshopUI();
+      renderRecyclingLab();
+      renderReportCard();
+      updateProgressUI();
+      persistState();
+      scrollToSection(`sec-entry`);
+    }
+
+    // --- Initialization ---
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (e) {
+        // Ignore and use fresh state
+      }
+
+      syncStudentUI();
+      renderMetalTable();
+      if (appState.testedMetals.length > 0) {
+        renderMetalStage(appState.testedMetals[appState.testedMetals.length - 1]);
+      }
+      renderCarsSim();
+      renderRulerLab();
+      renderWorkshopUI();
+      renderRecyclingLab();
+      renderQuizStep();
+      renderReportCard();
+      updateProgressUI();
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
